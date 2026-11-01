@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-01T17:33:24.286Z",
+  "updated_at": "2026-11-01T17:16:48.583Z",
   "source": "https://eodhd.com/api/fundamentals/GSPC.INDX + eod-bulk-last-day/US",
   "total_constituents": 503,
   "years": [
@@ -12,8 +12,8 @@
       "index_close_end": 5881.6299,
       "index_return_pct": 23.3,
       "positive": 361,
-      "negative": 134,
-      "missing": 8
+      "negative": 133,
+      "missing": 9
     },
     {
       "label": "2025",
@@ -23,21 +23,21 @@
       "index_close_start": 5881.6299,
       "index_close_end": 6845.5,
       "index_return_pct": 16.4,
-      "positive": 330,
-      "negative": 170,
-      "missing": 3
+      "positive": 329,
+      "negative": 169,
+      "missing": 5
     },
     {
       "label": "2026",
       "ytd": true,
-      "as_of": "2026-09-30",
+      "as_of": "2026-10-30",
       "ref_start": "2025-12-31",
       "index_close_start": 6845.5,
-      "index_close_end": 7651.5398,
-      "index_return_pct": 11.8,
-      "positive": 284,
-      "negative": 217,
-      "missing": 2
+      "index_close_end": 7580.07,
+      "index_return_pct": 10.7,
+      "positive": 341,
+      "negative": 159,
+      "missing": 3
     }
   ]
 }
