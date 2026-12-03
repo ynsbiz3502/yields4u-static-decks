@@ -142,6 +142,43 @@ body.script-view .wrap { max-width: 680px; padding: 0 14px 40px; }
 #scriptPane .sstep.now { border-color: var(--gold-400); box-shadow: 0 0 0 2px var(--gold-50); }
 .sp-live { background: var(--ink-900); color: var(--paper-0); border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; font-size: 14px; }
 .sp-live b { color: var(--gold-400); }
+/* presentation mode: the window you share with the client */
+.present-only, .numsum { display: none; }
+body.present .present-only { display: block; }
+body.present .numsum { display: grid; }
+body.present header.top .toolbar, body.present #headline, body.present .rep { display: none !important; }
+body.present h1 { font-size: 26px; }
+body.present header.top { flex-direction: column; align-items: stretch; }
+body.present section.step { display: none; padding: 34px 40px; min-height: 62vh; }
+body.present section.step.cur { display: block; }
+body.present section.step h2 { font-size: 36px; margin-bottom: 10px; }
+body.present .lede { font-size: 19px; }
+body.present .inputs-step #inputsMain, body.present .inputs-step details.more { display: none; }
+body.present .plan .x { display: none; }
+body.present .tile .big { font-size: 34px; }
+body.present .fine { font-size: 11px; margin-top: 10px; }
+.presnav { display: none; margin-top: 12px; }
+.presnav { gap: 6px; flex-wrap: wrap; }
+body.present .presnav { display: flex; }
+.presnav a { font-family: var(--font-sans); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-500); text-decoration: none; padding: 4px 10px; border-radius: 12px; border: 1px solid var(--ink-200); background: var(--paper-0); cursor: pointer; }
+.presnav a.on { background: var(--ink-900); color: var(--gold-400); border-color: var(--ink-900); }
+.presnav a.exit { margin-left: auto; border-style: dashed; }
+.agendalist { font-family: var(--font-serif); font-size: 24px; line-height: 1.5; margin: 18px 0 0; padding-left: 30px; }
+.agendalist li::marker { color: var(--gold-600); font-weight: 700; }
+/* rep cockpit (script window) */
+.sctl:not(:empty) { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--paper-200); }
+.sctl .choice { grid-template-columns: 1fr; gap: 6px; }
+.sctl .choice .opt { padding: 8px 12px; font-size: 13px; }
+.sctl .choice .opt b { font-size: 16px; }
+.sctl .gate label { font-size: 14px; }
+.cpplans { display: flex; flex-wrap: wrap; gap: 6px; }
+.cpplans button { font-size: 11px; padding: 6px 9px; }
+.cpplans button.on { background: var(--ink-900); color: var(--gold-400); }
+.cpnav { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.cpnav span { flex: 1; font-size: 13px; color: var(--ink-600); text-align: center; }
+.cpnav span b { color: var(--ink-900); }
+.agenda a { cursor: pointer; }
+.agenda a.on { background: var(--ink-900); border-color: var(--ink-900); color: var(--gold-400); }
 .fine { font-size: 12.5px; color: var(--ink-500); margin-top: 24px; line-height: 1.5; }
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink-900); color: var(--paper-0); padding: 10px 18px; border-radius: 6px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
 .toast.show { opacity: 1; }
@@ -164,24 +201,37 @@ body.script-view .wrap { max-width: 680px; padding: 0 14px 40px; }
   <div class="toolbar">
     <span class="clock rep-only" id="clockMain" title="Click to start / restart the call clock">Start call</span>
     <button id="repToggle" title="Show the call script on this page (R)">Script on page: off</button>
-    <button id="scriptWin" title="Open the script in its own window, so you can share this page without it">Script window ↗</button>
+    <button id="presentBtn" class="primary" title="Share this window with the client; the script and inputs open in your own window">Present ↗</button>
     <button id="copyRecap">Copy recap</button>
     <a class="btn" id="fullLink" target="_blank" rel="noopener">Full analysis ↗</a>
-    <button class="primary" onclick="window.print()">Print</button>
+    <button onclick="window.print()">Print</button>
   </div>
+  <nav class="presnav present-only" id="presnav"></nav>
 </header>
 
+<!-- Cover (presentation only) -->
+<section class="step present-only cover" data-step="open">
+  <div class="eyebrow">15 minutes · your own numbers</div>
+  <h2 style="font-size:40px;margin-top:6px" id="coverTitle">Your Roth Checkup</h2>
+  <p class="lede">Seven questions, answered on your numbers — not a generic example.</p>
+  <ol class="agendalist">
+    <li>Who are you converting for?</li><li>What happens if you do nothing?</li><li>How much room do you have this year?</li>
+    <li>How fast should you go?</li><li>Should you even?</li><li>Where does the tax come from?</li><li>What's next?</li>
+  </ol>
+</section>
+
 <!-- 0. Inputs -->
-<section class="step inputs-step">
+<section class="step inputs-step" data-step="numbers">
   <h2><span class="stepnum">0</span>Your numbers</h2>
   <p class="lede">Eight questions. Round numbers are fine — this is a checkup, not the plan.</p>
+  <div class="grid g4 numsum" id="numSummary"></div>
   <div class="grid g4q" id="inputsMain"></div>
   <details class="more"><summary>Names, pension, state tax &amp; assumptions</summary><div class="grid g4" id="inputsMore" style="margin-top:12px"></div></details>
   <div class="rep" data-rep="open numbers"></div>
 </section>
 
 <!-- 1. Who for -->
-<section class="step">
+<section class="step" data-step="who">
   <h2><span class="stepnum">1</span>Who are you converting for?</h2>
   <p class="lede">Before any account, any number. It sets how much, how fast, and who collects the prize.</p>
   <div class="choice" id="whoChoice">
@@ -193,7 +243,7 @@ body.script-view .wrap { max-width: 680px; padding: 0 14px 40px; }
 </section>
 
 <!-- 2. Threats -->
-<section class="step">
+<section class="step" data-step="threats">
   <h2><span class="stepnum">2</span>What happens if you do nothing?</h2>
   <p class="lede">The left column. Doing nothing and deciding later are the same column.</p>
   <div class="grid g3" id="threats"></div>
@@ -204,7 +254,7 @@ body.script-view .wrap { max-width: 680px; padding: 0 14px 40px; }
 </section>
 
 <!-- 3. Headroom -->
-<section class="step">
+<section class="step" data-step="room">
   <h2><span class="stepnum">3</span>How much room do you have this year?</h2>
   <p class="lede">Ceiling minus floor equals headroom. Your floor is the income landing whether you like it or not — Social Security, pension, RMDs, dividends. A conversion stacks on top of it.</p>
   <div class="grid g4" id="floorTiles"></div>
@@ -215,9 +265,9 @@ body.script-view .wrap { max-width: 680px; padding: 0 14px 40px; }
 </section>
 
 <!-- 4. Plans -->
-<section class="step">
+<section class="step" data-step="plans">
   <h2><span class="stepnum">4</span>How fast? Five ways to do it</h2>
-  <p class="lede">Same money, different speed. Faster empties the IRA sooner and shrinks the RMDs — but each year's conversion lands in a higher bracket. Tap a plan.</p>
+  <p class="lede">Same money, different speed. Faster empties the IRA sooner and shrinks the RMDs — but each year's conversion lands in a higher bracket.</p>
   <div class="grid g5" id="plans"></div>
   <div class="legend"><span><i style="background:#8F8F94"></i>RMDs if you do nothing</span><span><i style="background:#E8A33D"></i>RMDs on <span id="legendPlan">the selected plan</span></span></div>
   <div class="chartbox"><canvas id="rmdChart"></canvas></div>
@@ -226,7 +276,7 @@ body.script-view .wrap { max-width: 680px; padding: 0 14px 40px; }
 </section>
 
 <!-- 5. Gate + break-even -->
-<section class="step gate-step">
+<section class="step gate-step" data-step="gate">
   <h2><span class="stepnum">5</span>Should you even?</h2>
   <p class="lede">Someone who only ever tells you to act isn't worth trusting. If any of these is true, the answer might be smaller — or not this year.</p>
   <div class="gate" id="gate">
@@ -241,15 +291,16 @@ body.script-view .wrap { max-width: 680px; padding: 0 14px 40px; }
 </section>
 
 <!-- 6. Paying the tax -->
-<section class="step">
+<section class="step" data-step="tax">
   <h2><span class="stepnum">6</span>Where does the tax come from?</h2>
   <p class="lede">The rule: pay the conversion tax from outside money — never by withholding it from the conversion.</p>
   <div class="grid g3" id="taxTiles"></div>
   <div class="callout" id="taxLine"></div>
+  <div class="rep" data-rep="tax"></div>
 </section>
 
 <!-- 7. Next step -->
-<section class="step">
+<section class="step" data-step="close">
   <h2><span class="stepnum">7</span>What's next?</h2>
   <p class="lede" id="nextLede"></p>
   <ul class="tight" id="nextList"></ul>
@@ -1064,6 +1115,17 @@ body.script-view .wrap { max-width: 680px; padding: 0 14px 40px; }
     var best = R.runs.filter(function (r) { return r.plan.id === R.bestId; })[0];
     var name = householdName();
     el("title").textContent = name ? name + "'s Roth Checkup" : "Your Roth Checkup";
+    el("coverTitle").textContent = S.v.firstName ? S.v.firstName + (S.v.spouseName ? " & " + S.v.spouseName : "") + ", here's your Roth checkup" : "Your Roth Checkup";
+    var vv = S.v;
+    el("numSummary").innerHTML =
+      tile("Ages", vv.age + (vv.spouseAge ? " & " + vv.spouseAge : ""), "", false) +
+      tile("IRAs + 401(k)s", k(vv.iraBalance), "Pre-tax", false) +
+      tile("Roth", k(vv.rothBalance), "Tax-free", false) +
+      tile("Brokerage + savings", k(vv.taxableBalance), "Pays the conversion tax", false) +
+      tile("Social Security", money(vv.ssMonthly) + "/mo", "Both of you", false) +
+      tile("Spending", k(vv.spendingNeed) + "/yr", "After tax", false) +
+      tile("Last year's AGI", k(vv.priorYearMagi), "Sets Medicare premiums", false) +
+      tile("Converting in " + START, vv.convThisYear > 0 ? k(vv.convThisYear) : "None", "Done + planned", false);
     document.title = (SCRIPT_VIEW ? "Script · " : "") + (name ? name + " · " : "") + "15-Minute Roth Checkup";
 
     var olderBY = Math.min(a.birthYear1, a.birthYear2);
@@ -1152,11 +1214,11 @@ body.script-view .wrap { max-width: 680px; padding: 0 14px 40px; }
         '<div class="pname">' + r.plan.label + '</div><div class="pblurb">' + r.plan.blurb + "</div>" +
         "<dl><dt>Convert / year</dt><dd>" + (m.firstConv > 0 || m.maxConv > 0 ? convText : "$0") + "</dd>" +
         "<dt>Years</dt><dd>" + m.convYears + "</dd>" +
-        "<dt>Extra tax, year 1</dt><dd>" + k(Math.max(0, m.extraTax1)) + "</dd>" +
+        "<dt class=\"x\">Extra tax, year 1</dt><dd class=\"x\">" + k(Math.max(0, m.extraTax1)) + "</dd>" +
         "<dt>Top bracket</dt><dd>" + (m.peakRate ? pct(m.peakRate) : "—") + "</dd>" +
-        "<dt>Extra IRMAA (life)</dt><dd>" + (m.extraIrmaa > 50 ? k(m.extraIrmaa) : "None") + "</dd>" +
-        "<dt>Biggest RMD</dt><dd>" + (m.maxRmd < 1000 ? "≈ $0" : k(m.maxRmd)) + "</dd>" +
-        "<dt>Beats doing nothing</dt><dd>" + (m.aheadAge === null ? "Not by " + END_AGE : m.aheadAge === r.run.rows[0].olderAge ? "From the start" : "Age " + m.aheadAge) + "</dd></dl>" +
+        "<dt>Medicare surcharges</dt><dd>" + (m.extraIrmaa > 50 ? k(m.extraIrmaa) : "None") + "</dd>" +
+        "<dt class=\"x\">Biggest RMD</dt><dd class=\"x\">" + (m.maxRmd < 1000 ? "≈ $0" : k(m.maxRmd)) + "</dd>" +
+        "<dt class=\"x\">Beats doing nothing</dt><dd class=\"x\">" + (m.aheadAge === null ? "Not by " + END_AGE : m.aheadAge === r.run.rows[0].olderAge ? "From the start" : "Age " + m.aheadAge) + "</dd></dl>" +
         '<div class="keep">Family keeps, vs. doing nothing<b class="' + keepCls + '">' + signedK(m.advantageToday) + "</b>today's dollars, by age " + END_AGE + "</div></div>";
     }).join("");
     document.querySelectorAll("#plans .plan").forEach(function (p) {
@@ -1228,7 +1290,8 @@ body.script-view .wrap { max-width: 680px; padding: 0 14px 40px; }
     var ctx = { R: R, a: a, sel: sel, best: best, adv: adv, w: w, heirNone: heirNone, runway: runway, rmdYear: rmdYear, rmdAge: rmdAge,
                 days: days, fired: fired, route: route, conv: conv, check: R.check, covered: covered };
     renderScript(scriptSteps(ctx));
-    if (!SCRIPT_VIEW) { syncUrl(); broadcast(); }
+    if (!SCRIPT_VIEW && !S.remote) syncUrl();
+    broadcast();
   }
 
   function tile(label, big, sub, accent) {
@@ -1290,7 +1353,7 @@ body.script-view .wrap { max-width: 680px; padding: 0 14px 40px; }
   var AGENDA = [
     { id: "open", at: 0, label: "Open" }, { id: "numbers", at: 2, label: "Numbers" }, { id: "who", at: 4, label: "Who for" },
     { id: "threats", at: 5, label: "Do nothing" }, { id: "room", at: 7, label: "This year" }, { id: "plans", at: 10, label: "How fast" },
-    { id: "gate", at: 12, label: "Should you?" }, { id: "close", at: 13, label: "Close" }
+    { id: "gate", at: 12, label: "Should you?" }, { id: "tax", at: 12.5, label: "The tax" }, { id: "close", at: 13, label: "Close" }
   ];
   function B(t) { return "<b>" + t + "</b>"; }
   function scriptSteps(c) {
@@ -1336,12 +1399,15 @@ body.script-view .wrap { max-width: 680px; padding: 0 14px 40px; }
       say: plansSay,
       ask: ["Which of these feels like you?"],
       avoid: ["“You'll save” / “you'll get”. Say “on these numbers” — it's an illustration."] });
-    steps.push({ id: "gate", time: "12:00", title: "Should you even? + paying the tax",
-      ask: ["Any reason your bracket would be lower later? A big medical bill or charitable gift coming? Moving to a no-tax state? Kids in a lower bracket than you? <i>(Tick any that apply.)</i>"],
-      say: c.fired.length
-        ? ["Then I wouldn't push a conversion this year. That's not the plan failing — that's the plan working."]
-        : ["Then the question isn't whether — it's how much and how fast.",
-           "Pay the tax from the brokerage, not by withholding from the conversion. On the " + c.sel.plan.short + ", that's about " + B(k(Math.max(0, c.sel.m.extraTax1) / 4)) + " a quarter in estimated payments."] });
+    steps.push({ id: "gate", time: "12:00", title: "Should you even?",
+      say: ["Someone who only ever tells you to act isn't worth trusting. So — four quick checks."],
+      ask: ["Any reason your bracket would be lower later? A big medical bill or charitable gift coming? Moving to a no-tax state? Kids in a lower bracket than you? <i>(Tick any that apply below.)</i>"],
+      listen: [c.fired.length ? "Gate fired → say: “Then I wouldn't push a conversion this year. That's not the plan failing — that's the plan working.”"
+                              : "None apply → say: “Then the question isn't whether — it's how much and how fast.”"] });
+    steps.push({ id: "tax", time: "12:30", title: "Where the tax comes from",
+      say: ["Pay the tax from the brokerage, not by withholding it from the conversion — withholding shrinks the account you're trying to fill.",
+            "On the " + c.sel.plan.short + ", that's about " + B(k(Math.max(0, c.sel.m.extraTax1) / 4)) + " a quarter in estimated payments. April is too late."],
+      avoid: [c.covered < 1 ? "Glossing over it: the brokerage runs out before the conversions do — point them to a slower plan." : "Skipping the quarterly-estimate point."] });
     var close = { id: "close", time: "13:00" };
     if (c.route === "fit") {
       close.title = "Close — fit: book meeting 2 now";
@@ -1378,22 +1444,23 @@ body.script-view .wrap { max-width: 680px; padding: 0 14px 40px; }
     if (!items || !items.length) return "";
     return '<div class="sblk ' + cls + '"><b>' + name + "</b><ul>" + items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul></div>";
   }
-  function stepHtml(s) {
+  function stepInner(s) {
     var body = blk("Say", "say", s.say) + blk("Ask", "ask", s.ask) + blk("Listen", "listen", s.listen);
     if (s.obj) body += '<dl class="obj">' + s.obj.map(function (o) { return "<dt>" + o[0] + "</dt><dd>" + o[1] + "</dd>"; }).join("") + "</dl>";
     body += blk(s.id === "objections" ? "Never say" : "Don't", "avoid", s.avoid);
-    return '<div class="sstep" id="ss_' + s.id + '"><div class="shead"><span class="stime">' + s.time + "</span>" + s.title + "</div>" + body + "</div>";
+    return '<div class="shead"><span class="stime">' + s.time + "</span>" + s.title + "</div>" + body;
   }
+  function stepHtml(s) { return '<div class="sstep">' + stepInner(s) + "</div>"; }
   function renderScript(steps) {
     var byId = {}; steps.forEach(function (s) { byId[s.id] = s; });
     if (SCRIPT_VIEW) {
-      var R = S.res, name = householdName();
-      el("scriptPane").innerHTML =
-        '<div class="sp-top"><div class="row"><div><div class="eyebrow">15-Minute Roth Checkup · Script</div><h1>' + (esc(name) || "Call script") + '</h1></div>' +
-        '<span class="clock" id="clockScript">Start call</span></div>' +
-        '<div class="agenda">' + AGENDA.map(function (g) { return '<a href="#ss_' + g.id + '" data-id="' + g.id + '">' + g.at + "′ " + g.label + "</a>"; }).join("") + '<a href="#ss_objections">Objections</a></div></div>' +
-        '<div class="sp-live">This year: ' + B(k(R.head.irmaa.conversion)) + " under IRMAA · " + B(k(R.head.b22.conversion)) + " to fill 22% · keeps most: " + B(S.res.runs.filter(function (r) { return r.plan.id === R.bestId; })[0].plan.label) + "</div>" +
-        steps.map(stepHtml).join("");
+      var R = S.res;
+      el("cpName").textContent = householdName() || "Call script";
+      el("cpLive").innerHTML = "This year: " + B(k(R.head.irmaa.conversion)) + " under IRMAA · " + B(k(R.head.b22.conversion)) + " to fill 22% · keeps most: " + B(R.runs.filter(function (r) { return r.plan.id === R.bestId; })[0].plan.label);
+      steps.forEach(function (s) { var t = document.querySelector("#ss_" + s.id + " .stxt"); if (t) t.innerHTML = stepInner(s); });
+      el("cpPlans").innerHTML = R.runs.map(function (r) {
+        return '<button data-id="' + r.plan.id + '"' + (r.plan.id === S.selected ? ' class="on"' : "") + ">" + r.plan.label + " · " + signedK(r.m.advantageToday) + "</button>";
+      }).join("");
       tick();
       return;
     }
@@ -1424,7 +1491,6 @@ body.script-view .wrap { max-width: 680px; padding: 0 14px 40px; }
       a.classList.toggle("now", id === cur);
       a.classList.toggle("done", mins !== null && passed && id !== cur);
     });
-    document.querySelectorAll("#scriptPane .sstep").forEach(function (s) { s.classList.toggle("now", s.id === "ss_" + cur); });
   }
   function toggleClock() {
     if (callStart() && !confirm("Restart the call clock?")) return;
@@ -1437,16 +1503,87 @@ body.script-view .wrap { max-width: 680px; padding: 0 14px 40px; }
   /* ---------- script window sync ---------- */
   var SCRIPT_VIEW = new URLSearchParams(location.search).get("view") === "script";
   var chan = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("roth-checkup") : null;
+  // Both windows send their state on every change the user makes there; the other window applies it quietly.
   function broadcast() {
-    if (chan) chan.postMessage({ state: { v: S.v, who: S.who, gate: S.gate, selected: S.selected, last: S.names.last } });
+    if (chan && !S.remote) chan.postMessage({ state: { v: S.v, who: S.who, gate: S.gate, selected: S.selected, last: S.names.last, step: S.step, touched: !!S.touched } });
   }
   if (chan) chan.onmessage = function (e) {
     var d = e.data || {};
-    if (SCRIPT_VIEW && d.state) {
-      S.v = d.state.v; S.who = d.state.who; S.gate = d.state.gate || {}; S.selected = d.state.selected; S.names.last = d.state.last || "";
-      S.res = compute(); render();
-    } else if (!SCRIPT_VIEW && d.hello) broadcast();
+    if (d.state) {
+      var st = d.state;
+      S.remote = true;
+      S.v = st.v; S.who = st.who; S.gate = st.gate || {}; S.selected = st.selected; S.names.last = st.last || ""; S.touched = S.touched || st.touched;
+      S.res = compute(); render(); refreshInputs();
+      if (st.step && st.step !== S.step) { S.step = st.step; applyStep(true); }
+      if (!SCRIPT_VIEW) syncUrl();
+      S.remote = false;
+    } else if (d.hello && !SCRIPT_VIEW) broadcast();
   };
+  function refreshInputs() {
+    FIELDS.forEach(function (f) {
+      var i = el("in_" + f.key); if (!i || i === document.activeElement) return;
+      var v = S.v[f.key];
+      i.value = f.kind === "cur" ? fmtCur(Math.round(v || 0)) : f.kind === "pct" ? String(Math.round(v * 1000) / 10) : String(v == null ? "" : v);
+    });
+    document.querySelectorAll("#gate input").forEach(function (c) { c.checked = !!S.gate[c.getAttribute("data-gate")]; });
+  }
+
+  /* ---------- steps: which part is on the client's screen ---------- */
+  var STEP_IDS = ["open", "numbers", "who", "threats", "room", "plans", "gate", "tax", "close"];
+  var STEP_LABELS = { open: "Agenda", numbers: "Your numbers", who: "Who for", threats: "Do nothing", room: "This year", plans: "How fast", gate: "Should you?", tax: "The tax", close: "Next" };
+  S.step = "open";
+  function applyStep(fromRemote) {
+    document.querySelectorAll("section.step").forEach(function (sec) { sec.classList.toggle("cur", sec.getAttribute("data-step") === S.step); });
+    document.querySelectorAll("#presnav a[data-id], .agenda a[data-id]").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-id") === S.step); });
+    if (SCRIPT_VIEW) {
+      document.querySelectorAll("#scriptPane .sstep").forEach(function (x) { x.classList.toggle("now", x.id === "ss_" + S.step); });
+      el("cpShowing").innerHTML = "On their screen: <b>" + STEP_LABELS[S.step] + "</b>";
+      var tgt = el("ss_" + S.step);
+      if (tgt) window.scrollTo({ top: tgt.getBoundingClientRect().top + window.scrollY - el("cpTop").offsetHeight - 8, behavior: "smooth" });
+    } else if (document.body.classList.contains("present")) {
+      window.scrollTo(0, 0);
+      if (S.step === "plans" && S.chart) setTimeout(function () { S.chart.resize(); }, 30);
+    } else if (fromRemote) {
+      var sec = document.querySelector('section.step[data-step="' + S.step + '"]');
+      if (sec && sec.offsetParent) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+  function goStep(id) { if (STEP_IDS.indexOf(id) < 0) return; S.step = id; applyStep(false); broadcast(); }
+  function moveStep(d) { var i = STEP_IDS.indexOf(S.step) + d; if (i >= 0 && i < STEP_IDS.length) goStep(STEP_IDS[i]); }
+  function setPresent(on) {
+    document.body.classList.toggle("present", on);
+    if (on) setRep(false);
+    applyStep(false);
+    if (S.chart) setTimeout(function () { S.chart.resize(); }, 30);
+  }
+
+  /* ---------- the rep's cockpit (script window) ---------- */
+  function buildCockpit() {
+    document.body.classList.add("script-view");
+    var pane = el("scriptPane");
+    pane.innerHTML =
+      '<div class="sp-top" id="cpTop"><div class="row"><div><div class="eyebrow">Rep cockpit · only you see this</div><h1 id="cpName">Call script</h1></div>' +
+      '<span class="clock" id="clockScript">Start call</span></div>' +
+      '<div class="cpnav"><button id="cpPrev">◀ Back</button><span id="cpShowing"></span><button class="primary" id="cpNext">Next ▶</button></div>' +
+      '<div class="agenda">' + AGENDA.map(function (g) { return '<a data-id="' + g.id + '">' + Math.floor(g.at) + "′ " + g.label + "</a>"; }).join("") + '<a data-jump="objections">Objections</a></div></div>' +
+      '<div class="sp-live" id="cpLive"></div>' +
+      AGENDA.concat([{ id: "objections" }]).map(function (g) { return '<div class="sstep" id="ss_' + g.id + '"><div class="stxt"></div><div class="sctl"></div></div>'; }).join("");
+    function put(id, node) { if (node) document.querySelector("#ss_" + id + " .sctl").appendChild(node); }
+    put("numbers", el("inputsMain"));
+    put("numbers", el("inputsMore").closest("details"));
+    put("who", el("whoChoice"));
+    put("threats", el("heirChips"));
+    var pp = document.createElement("div"); pp.className = "cpplans"; pp.id = "cpPlans"; put("plans", pp);
+    put("gate", el("gate"));
+    pp.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { S.selected = b.getAttribute("data-id"); render(); } });
+    el("cpPrev").addEventListener("click", function () { moveStep(-1); });
+    el("cpNext").addEventListener("click", function () { moveStep(1); });
+    pane.querySelector(".agenda").addEventListener("click", function (e) {
+      var a = e.target.closest("a"); if (!a) return;
+      if (a.getAttribute("data-id")) goStep(a.getAttribute("data-id"));
+      else el("ss_objections").scrollIntoView({ behavior: "smooth" });
+    });
+  }
 
   /* ---------- wiring ---------- */
   var timer = null;
@@ -1470,16 +1607,26 @@ body.script-view .wrap { max-width: 680px; padding: 0 14px 40px; }
   });
   el("clockMain").addEventListener("click", toggleClock);
   document.addEventListener("click", function (e) { if (e.target && e.target.id === "clockScript") toggleClock(); });
-  el("scriptWin").addEventListener("click", function () {
-    var sp = new URLSearchParams(location.search); sp.set("view", "script"); sp.delete("rep");
-    var w = window.open(location.pathname + "?" + sp.toString(),
-      "rothCheckupScript", "width=560,height=920");
-    if (w) { w.focus(); setTimeout(broadcast, 800); } else toast("Allow pop-ups to open the script window");
+  el("presentBtn").addEventListener("click", function () {
+    S.step = "open"; setPresent(true);
+    var sp = new URLSearchParams(location.search); sp.set("view", "script"); sp.delete("rep"); sp.delete("present");
+    var w = window.open(location.pathname + "?" + sp.toString(), "rothCheckupScript", "width=600,height=940");
+    if (w) setTimeout(broadcast, 900); else toast("Allow pop-ups so your script window can open");
+  });
+  el("presnav").innerHTML = STEP_IDS.map(function (id) { return '<a data-id="' + id + '">' + STEP_LABELS[id] + "</a>"; }).join("") + '<a class="exit" id="presExit" title="Esc">Exit</a>';
+  el("presnav").addEventListener("click", function (e) {
+    var a = e.target.closest("a"); if (!a) return;
+    if (a.id === "presExit") setPresent(false); else goStep(a.getAttribute("data-id"));
   });
   function setRep(on) { document.body.classList.toggle("rep-on", on); el("repToggle").textContent = "Script on page: " + (on ? "on" : "off"); }
   el("repToggle").addEventListener("click", function () { setRep(!document.body.classList.contains("rep-on")); });
   document.addEventListener("keydown", function (e) {
-    if ((e.key === "r" || e.key === "R") && !/input|textarea/i.test((e.target.tagName || ""))) setRep(!document.body.classList.contains("rep-on"));
+    if (/input|textarea|select/i.test(e.target.tagName || "")) return;
+    var presenting = document.body.classList.contains("present") || SCRIPT_VIEW;
+    if (presenting && (e.key === "ArrowRight" || e.key === "PageDown")) { e.preventDefault(); moveStep(1); }
+    else if (presenting && (e.key === "ArrowLeft" || e.key === "PageUp")) { e.preventDefault(); moveStep(-1); }
+    else if (e.key === "Escape" && document.body.classList.contains("present")) setPresent(false);
+    else if ((e.key === "r" || e.key === "R") && !SCRIPT_VIEW && !document.body.classList.contains("present")) setRep(!document.body.classList.contains("rep-on"));
   });
   el("copyRecap").addEventListener("click", function () {
     var t = S.recap || "";
@@ -1489,8 +1636,12 @@ body.script-view .wrap { max-width: 680px; padding: 0 14px 40px; }
   prefill();
   buildInputs();
   if (new URLSearchParams(location.search).get("rep") === "1") setRep(true);
-  if (SCRIPT_VIEW) { document.body.classList.add("script-view"); document.title = "Script · Roth Checkup"; }
+  if (SCRIPT_VIEW) buildCockpit();
+  S.remote = SCRIPT_VIEW; // the cockpit waits for the client window's state instead of announcing its own
   run();
+  S.remote = false;
+  if (new URLSearchParams(location.search).get("present") === "1" && !SCRIPT_VIEW) setPresent(true);
+  applyStep(false);
   if (SCRIPT_VIEW && chan) chan.postMessage({ hello: 1 });
   window.__checkup = S;
 })();
