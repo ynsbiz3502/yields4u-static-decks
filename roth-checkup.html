@@ -98,12 +98,56 @@ ul.tight li { margin: 3px 0; }
 .rep b.tag { font-family: var(--font-sans); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--info); display: block; margin-bottom: 2px; }
 body.rep-on .rep { display: block; }
 .route { font-family: var(--font-serif); font-size: 21px; font-weight: 700; margin: 2px 0 6px; }
+.field .hint { font-size: 12px; color: var(--ink-500); margin-top: 3px; line-height: 1.3; }
+.field .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.field .pair small { display: block; font-size: 11px; color: var(--ink-500); margin-top: 2px; }
+.g4q { grid-template-columns: repeat(4, minmax(0,1fr)); }
+@media (max-width: 900px) { .g4q { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 12px; font-family: var(--font-sans); font-size: 12px; font-weight: 700; color: var(--ink-600); }
+.chips button { padding: 6px 10px; font-size: 12px; }
+.chips button.on { background: var(--ink-900); color: var(--gold-400); }
+.rung .amt small { display: block; font-family: var(--font-body); font-size: 12px; font-weight: 600; color: var(--ink-500); }
+.rung .amt small.over { color: var(--danger); }
+.rep-only { display: none !important; }
+body.rep-on .rep-only { display: inline-block !important; }
+.clock { font-family: var(--font-sans); font-weight: 700; font-size: 13px; padding: 9px 12px; border-radius: 4px; background: var(--ink-900); color: var(--gold-400); min-width: 64px; text-align: center; }
+.clock.late { background: var(--danger); color: #fff; }
+/* script content (inline rep boxes + script window) */
+.sstep + .sstep { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #B7C7D4; }
+.shead { font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--info); margin-bottom: 4px; }
+.shead .stime { display: inline-block; background: var(--info); color: #fff; border-radius: 3px; padding: 1px 6px; margin-right: 8px; letter-spacing: 0; }
+.sblk { display: grid; grid-template-columns: 74px 1fr; gap: 8px; margin: 5px 0; }
+.sblk > b { font-family: var(--font-sans); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding-top: 3px; color: var(--ink-500); }
+.sblk ul { margin: 0; padding-left: 16px; }
+.sblk li { margin: 2px 0; }
+.sblk.say li { font-size: 15px; color: var(--ink-900); }
+.sblk.say li::marker { content: "“ "; color: var(--gold-600); font-weight: 700; }
+.sblk.avoid li { color: var(--danger); }
+.obj dt { font-weight: 700; margin-top: 8px; }
+.obj dd { margin: 2px 0 0 0; }
+/* script window */
+#scriptPane { display: none; }
+body.script-view .wrap > *:not(#scriptPane) { display: none !important; }
+body.script-view #scriptPane { display: block; }
+body.script-view { font-size: 15px; background: #F3F6F9; }
+body.script-view .wrap { max-width: 680px; padding: 0 14px 40px; }
+.sp-top { position: sticky; top: 0; z-index: 5; background: #F3F6F9; padding: 12px 0 10px; border-bottom: 2px solid var(--ink-900); margin-bottom: 14px; }
+.sp-top .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sp-top h1 { font-size: 22px; margin: 0; }
+.agenda { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; }
+.agenda a { font-family: var(--font-sans); font-size: 11px; font-weight: 700; text-decoration: none; color: var(--ink-600); border: 1px solid var(--ink-200); background: #fff; border-radius: 12px; padding: 3px 9px; }
+.agenda a.now { background: var(--gold-400); border-color: var(--gold-400); color: var(--ink-900); }
+.agenda a.done { color: var(--ink-500); text-decoration: line-through; }
+#scriptPane .sstep { background: #fff; border: 1px solid var(--ink-200); border-radius: 8px; padding: 12px 14px; margin: 0 0 10px; border-top: 1px solid var(--ink-200); }
+#scriptPane .sstep.now { border-color: var(--gold-400); box-shadow: 0 0 0 2px var(--gold-50); }
+.sp-live { background: var(--ink-900); color: var(--paper-0); border-radius: 8px; padding: 10px 14px; margin-bottom: 10px; font-size: 14px; }
+.sp-live b { color: var(--gold-400); }
 .fine { font-size: 12.5px; color: var(--ink-500); margin-top: 24px; line-height: 1.5; }
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink-900); color: var(--paper-0); padding: 10px 18px; border-radius: 6px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
 .toast.show { opacity: 1; }
 @media print {
   body { background: #fff; font-size: 13px; }
-  .toolbar, .inputs-step, .rep, details.more, .gate-step .gate { display: none !important; }
+  .toolbar, .inputs-step, .rep, details.more, .gate-step .gate, .chips { display: none !important; }
   section.step { box-shadow: none; break-inside: avoid; padding: 12px 14px; }
 }
 </style>
@@ -118,7 +162,9 @@ body.rep-on .rep { display: block; }
     <p class="verdict" id="headline">Should you convert? How much? How fast?</p>
   </div>
   <div class="toolbar">
-    <button id="repToggle" title="Show the rep's script (R)">Rep notes: off</button>
+    <span class="clock rep-only" id="clockMain" title="Click to start / restart the call clock">Start call</span>
+    <button id="repToggle" title="Show the call script on this page (R)">Script on page: off</button>
+    <button id="scriptWin" title="Open the script in its own window, so you can share this page without it">Script window ↗</button>
     <button id="copyRecap">Copy recap</button>
     <a class="btn" id="fullLink" target="_blank" rel="noopener">Full analysis ↗</a>
     <button class="primary" onclick="window.print()">Print</button>
@@ -128,10 +174,10 @@ body.rep-on .rep { display: block; }
 <!-- 0. Inputs -->
 <section class="step inputs-step">
   <h2><span class="stepnum">0</span>Your numbers</h2>
-  <p class="lede">Eleven numbers. Round is fine — this is a checkup, not the plan.</p>
-  <div class="grid g4" id="inputsMain"></div>
-  <details class="more"><summary>Assumptions</summary><div class="grid g4" id="inputsMore" style="margin-top:12px"></div></details>
-  <div class="rep"><b class="tag">Minutes 0–3 · Rep</b>Open with: <i>What are you trying to decide this year?</i> Then confirm the boxes. Ask for last year's AGI from line 11 of the 1040 — that sets IRMAA. Don't present yet.</div>
+  <p class="lede">Eight questions. Round numbers are fine — this is a checkup, not the plan.</p>
+  <div class="grid g4q" id="inputsMain"></div>
+  <details class="more"><summary>Names, pension, state tax &amp; assumptions</summary><div class="grid g4" id="inputsMore" style="margin-top:12px"></div></details>
+  <div class="rep" data-rep="open numbers"></div>
 </section>
 
 <!-- 1. Who for -->
@@ -143,6 +189,7 @@ body.rep-on .rep { display: block; }
     <div class="opt" data-who="steward"><b>The Steward</b>Keep the IRS out of the kids' inheritance — the ten-year fuse on an inherited IRA.</div>
   </div>
   <p class="verdict" id="whoLine"></p>
+  <div class="rep" data-rep="who"></div>
 </section>
 
 <!-- 2. Threats -->
@@ -150,7 +197,10 @@ body.rep-on .rep { display: block; }
   <h2><span class="stepnum">2</span>What happens if you do nothing?</h2>
   <p class="lede">The left column. Doing nothing and deciding later are the same column.</p>
   <div class="grid g3" id="threats"></div>
-  <div class="rep"><b class="tag">Minutes 3–6 · Rep</b>Point at the one tile that matches their answer to step 1. One sentence each, no more. The goal is the reaction, not the lecture.</div>
+  <div class="chips" id="heirChips">Kids' tax bracket when they inherit:
+    <button data-r="12">12%</button><button data-r="22">22%</button><button data-r="24">24%</button><button data-r="32">32%</button><button data-r="35">35%</button>
+  </div>
+  <div class="rep" data-rep="threats"></div>
 </section>
 
 <!-- 3. Headroom -->
@@ -159,8 +209,9 @@ body.rep-on .rep { display: block; }
   <p class="lede">Ceiling minus floor equals headroom. Your floor is the income landing whether you like it or not — Social Security, pension, RMDs, dividends. A conversion stacks on top of it.</p>
   <div class="grid g4" id="floorTiles"></div>
   <div class="ladder" id="ladder"></div>
+  <div class="callout" id="planCheck" style="display:none"></div>
   <div class="callout" id="deadline"></div>
-  <div class="rep"><b class="tag">Minutes 6–9 · Rep</b>This is the result-in-advance. Say the IRMAA number out loud: <i>You could convert about this much this year without touching your Medicare premiums.</i> That's the answer they came for.</div>
+  <div class="rep" data-rep="room"></div>
 </section>
 
 <!-- 4. Plans -->
@@ -171,6 +222,7 @@ body.rep-on .rep { display: block; }
   <div class="legend"><span><i style="background:#8F8F94"></i>RMDs if you do nothing</span><span><i style="background:#E8A33D"></i>RMDs on <span id="legendPlan">the selected plan</span></span></div>
   <div class="chartbox"><canvas id="rmdChart"></canvas></div>
   <p class="verdict" id="planLine"></p>
+  <div class="rep" data-rep="plans"></div>
 </section>
 
 <!-- 5. Gate + break-even -->
@@ -185,6 +237,7 @@ body.rep-on .rep { display: block; }
   </div>
   <div class="callout" id="gateLine"></div>
   <div class="callout" id="breakeven"></div>
+  <div class="rep" data-rep="gate"></div>
 </section>
 
 <!-- 6. Paying the tax -->
@@ -200,8 +253,9 @@ body.rep-on .rep { display: block; }
   <h2><span class="stepnum">7</span>What's next?</h2>
   <p class="lede" id="nextLede"></p>
   <ul class="tight" id="nextList"></ul>
-  <div class="rep" id="routeBox"><b class="tag">Minutes 12–15 · Rep · Route</b><div class="route" id="routeTitle"></div><div id="routeBody"></div></div>
+  <div class="rep" data-rep="close objections"></div>
 </section>
+<div id="scriptPane"></div>
 
 <p class="fine">Illustration only, not a projection or a promise. Built from the numbers entered on this page, federal tax law as of 2026 (indexed for inflation after 2026), married filing jointly, one combined IRA measured by the older spouse's age, a flat state rate on income other than Social Security, and the return, inflation and heir-tax assumptions shown. Dollar amounts on the plan cards are today's dollars except conversion amounts and RMDs, which are future dollars. Single-filer comparison applies 2026 single brackets to the same income. Actual results depend on markets, law changes and your full tax return. Yields4U is a fee-only registered investment adviser; this is not tax or legal advice. Conversions are irreversible.</p>
 </div>
@@ -592,6 +646,14 @@ body.rep-on .rep { display: block; }
     if (strategy.type === "none") return 0;
     if (year > a.lastConversionYear) return 0;
 
+    // Checkup addition: one fixed amount this year only (checks the client's own plan).
+    if (strategy.type === "fixed") {
+      if (year !== a.startYear) return 0;
+      var fAge = year - Math.min(a.birthYear1, a.birthYear2);
+      var fDv = fAge >= rmdStartAge(Math.min(a.birthYear1, a.birthYear2)) ? rmdDivisor(fAge) : null;
+      return Math.min(strategy.amount, Math.max(0, state.ira - (fDv ? state.ira / fDv : 0)));
+    }
+
     // Checkup addition: empty the IRA in N even steps (each year's slice = what's left / years left).
     if (strategy.type === "years") {
       var yi = year - a.startYear;
@@ -780,20 +842,25 @@ body.rep-on .rep { display: block; }
   "use strict";
   var START = 2026, END_AGE = 95;
 
+  // Main = the eight questions, in the order the rep asks them. Everything else sits under "Names, pension, …".
+  var GROUPS = { ages: { label: "How old are you both?", hint: "Round is fine" } };
   var FIELDS = [
-    { key: "age",           label: "Your age",                 kind: "num",  value: 66,      main: true },
-    { key: "spouseAge",     label: "Spouse's age",             kind: "num",  value: 64,      main: true },
-    { key: "iraBalance",    label: "Traditional IRA / 401(k)", kind: "cur",  value: 1500000, main: true },
-    { key: "rothBalance",   label: "Roth balance",             kind: "cur",  value: 100000,  main: true },
-    { key: "taxableBalance",label: "Brokerage + bank",         kind: "cur",  value: 500000,  main: true },
-    { key: "ssMonthly",     label: "Social Security / month (both)", kind: "cur", value: 4000, main: true },
-    { key: "pension",       label: "Pension / annuity / year", kind: "cur",  value: 0,       main: true },
-    { key: "spendingNeed",  label: "Spending / year (after tax)", kind: "cur", value: 80000, main: true },
-    { key: "priorYearMagi", label: "Last year's AGI (IRMAA)",  kind: "cur",  value: 150000,  main: true },
-    { key: "stateRate",     label: "State income tax",         kind: "pct",  value: 0,       main: true },
+    { key: "age",           group: "ages", sub: "You",    kind: "num", value: 66, main: true },
+    { key: "spouseAge",     group: "ages", sub: "Spouse", kind: "num", value: 64, main: true },
+    { key: "iraBalance",    label: "IRAs + 401(k)s, all together", hint: "Pre-tax money only", kind: "cur", value: 1500000, main: true },
+    { key: "rothBalance",   label: "Roth, all together",       hint: "0 if none",                   kind: "cur", value: 100000,  main: true },
+    { key: "taxableBalance",label: "Brokerage + savings",      hint: "Outside retirement accounts", kind: "cur", value: 500000,  main: true },
+    { key: "ssMonthly",     label: "Social Security, both, per month", hint: "Expected, if not started yet", kind: "cur", value: 4000, main: true },
+    { key: "spendingNeed",  label: "Spending per year",        hint: "After tax, roughly",          kind: "cur", value: 80000,   main: true },
+    { key: "priorYearMagi", label: "Last year's AGI",          hint: "1040 line 11 — what Medicare looks at", kind: "cur", value: 150000, main: true },
+    { key: "convThisYear",  label: "Converting in " + START,   hint: "Done + planned this year. 0 if none", kind: "cur", value: 0, main: true },
+    { key: "firstName",     label: "Client's first name",      kind: "text", value: "" },
+    { key: "spouseName",    label: "Spouse's first name",      kind: "text", value: "" },
+    { key: "pension",       label: "Pension / annuity / year", kind: "cur",  value: 0 },
+    { key: "stateRate",     label: "State income tax",         kind: "pct",  value: 0 },
+    { key: "heirTaxRate",   label: "Kids' tax rate (inheriting)", kind: "pct", value: 24 },
     { key: "returnRate",    label: "Investment return",        kind: "pct",  value: 7 },
     { key: "inflation",     label: "Inflation",                kind: "pct",  value: 2.5 },
-    { key: "heirTaxRate",   label: "Kids' tax rate (inheriting)", kind: "pct",  value: 24, main: true },
     { key: "dividendYield", label: "Brokerage dividend yield", kind: "pct",  value: 2 },
     { key: "unrealizedGainPct", label: "Unrealized gain in brokerage", kind: "pct", value: 30 },
     { key: "ssCola",        label: "Social Security COLA",     kind: "pct",  value: 2.5 },
@@ -830,28 +897,47 @@ body.rep-on .rep { display: block; }
   function fmtCur(raw) { var d = String(raw).replace(/[^0-9]/g, "").replace(/^0+(?=\d)/, ""); return d === "" ? "" : Number(d).toLocaleString("en-US"); }
   function parse(f, text) { var n = Number(String(text).replace(/[^0-9.]/g, "")); if (!isFinite(n)) n = 0; return f.kind === "pct" ? n / 100 : n; }
 
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function inputBox(f) {
+    var shown = f.kind === "cur" ? fmtCur(f.value) : String(f.value == null ? "" : f.value);
+    return '<div class="in">' + (f.kind === "cur" ? "<span>$</span>" : "<span></span>") +
+      '<input type="text" ' + (f.kind === "text" ? "" : 'inputmode="decimal" ') + 'autocomplete="off" id="in_' + f.key + '" value="' + esc(shown) + '">' +
+      (f.kind === "pct" ? "<span>%</span>" : "") + "</div>";
+  }
   function buildInputs() {
-    var main = el("inputsMain"), more = el("inputsMore");
+    var main = el("inputsMain"), more = el("inputsMore"), done = {};
     main.innerHTML = ""; more.innerHTML = "";
     FIELDS.forEach(function (f) {
+      if (f.group && done[f.group]) return;
       var w = document.createElement("div");
       w.className = "field";
-      var shown = f.kind === "cur" ? fmtCur(f.value) : String(f.value);
-      w.innerHTML = '<label for="in_' + f.key + '">' + f.label + '</label><div class="in">' +
-        (f.kind === "cur" ? "<span>$</span>" : "<span></span>") +
-        '<input type="text" inputmode="decimal" autocomplete="off" id="in_' + f.key + '" value="' + shown + '">' +
-        (f.kind === "pct" ? "<span>%</span>" : "") + "</div>";
+      if (f.group) {
+        done[f.group] = true;
+        var g = GROUPS[f.group], members = FIELDS.filter(function (x) { return x.group === f.group; });
+        w.innerHTML = "<label>" + g.label + '</label><div class="pair">' +
+          members.map(function (m) { return "<div>" + inputBox(m) + "<small>" + m.sub + "</small></div>"; }).join("") + "</div>";
+      } else {
+        w.innerHTML = '<label for="in_' + f.key + '">' + f.label + "</label>" + inputBox(f) + (f.hint ? '<div class="hint">' + f.hint + "</div>" : "");
+      }
       (f.main ? main : more).appendChild(w);
-      var input = w.querySelector("input");
+    });
+    FIELDS.forEach(function (f) {
+      var input = el("in_" + f.key);
       input.addEventListener("input", function () {
         if (f.kind === "cur") input.value = fmtCur(input.value);
-        else input.value = input.value.replace(/[^0-9.]/g, "");
-        S.v[f.key] = parse(f, input.value);
+        else if (f.kind !== "text") input.value = input.value.replace(/[^0-9.]/g, "");
+        S.v[f.key] = f.kind === "text" ? input.value.trim() : parse(f, input.value);
         S.touched = true;
         schedule();
       });
       S.v[f.key] = f.kind === "pct" ? f.value / 100 : f.value;
     });
+  }
+  function setField(key, val) {
+    var f = FIELDS.filter(function (x) { return x.key === key; })[0], input = el("in_" + key);
+    S.v[key] = f.kind === "pct" ? val / 100 : val;
+    if (input) input.value = f.kind === "cur" ? fmtCur(val) : String(val);
+    S.touched = true;
   }
 
   /* ---------- URL prefill (same keys the dashboard sends to the analysis deck) ---------- */
@@ -859,9 +945,10 @@ body.rep-on .rep { display: block; }
     var p = new URLSearchParams(location.search);
     function num(n) { var r = p.get(n); if (r == null || r === "") return null; var x = Number(String(r).replace(/[^0-9.\-]/g, "")); return isFinite(x) ? x : null; }
     function set(key, val) { if (val == null) return; FIELDS.forEach(function (f) { if (f.key === key) f.value = val; }); }
-    S.names.first = p.get("firstName") || "";
+    set("firstName", p.get("firstName") || "");
+    set("spouseName", p.get("spouseName") || p.get("spouseFirstName") || "");
     S.names.last = p.get("lastName") || "";
-    ["age", "spouseAge", "iraBalance", "rothBalance", "taxableBalance", "pension", "spendingNeed", "priorYearMagi",
+    ["age", "spouseAge", "iraBalance", "rothBalance", "taxableBalance", "pension", "spendingNeed", "priorYearMagi", "convThisYear",
      "stateRate", "returnRate", "inflation", "heirTaxRate", "dividendYield", "unrealizedGainPct", "ssCola", "capitalLossCarryover"].forEach(function (key) { set(key, num(key)); });
     if (num("agi") != null && num("priorYearMagi") == null) set("priorYearMagi", num("agi"));
     // Social Security: ssMonthly wins; else the analysis-deck shorthands (monthly if < 12,000).
@@ -881,6 +968,7 @@ body.rep-on .rep { display: block; }
     ["agi", "ssYouMonthly", "ssSpouseMonthly", "socialSecurity", "auto"].forEach(function (x) { p.delete(x); });
     FIELDS.forEach(function (f) {
       var v = S.v[f.key];
+      if (f.kind === "text") { if (v) p.set(f.key, v); else p.delete(f.key); return; }
       p.set(f.key, f.kind === "pct" ? String(Math.round(v * 1000) / 10) : String(Math.round(v)));
     });
     p.set("who", S.who);
@@ -949,12 +1037,22 @@ body.rep-on .rep { display: block; }
       b24: E.firstYear(a, { type: "bracket", bracketIndex: 3 }),
       irmaa: E.firstYear(a, { type: "irmaa" })
     };
-    return { a: a, none: none, runs: runs, bestId: best.plan.id, head: head };
+    // Their own plan for this year, checked against the brackets and the first IRMAA line.
+    var check = null, conv = S.v.convThisYear || 0;
+    if (conv > 0) {
+      var fy = E.firstYear(a, { type: "fixed", amount: conv }), wc = fy.withConversion;
+      var lines = E.yearParams(START, a.inflation).irmaaThresholds;
+      var magi = wc.tax.magi;
+      check = { amount: fy.conversion, capped: fy.conversion < conv, rate: wc.tax.marginalRate, magi: magi, line: lines[0],
+                tier: lines.filter(function (t) { return magi > t; }).length,
+                extraTax: wc.tax.totalTax - fy.base.tax.totalTax };
+    }
+    return { a: a, none: none, runs: runs, bestId: best.plan.id, head: head, check: check };
   }
 
   /* ---------- render ---------- */
   function householdName() {
-    var f = S.names.first, l = S.names.last;
+    var f = S.v.firstName || "", l = S.names.last;
     if (f && l) return f + " " + l;
     return f || l || "";
   }
@@ -966,7 +1064,7 @@ body.rep-on .rep { display: block; }
     var best = R.runs.filter(function (r) { return r.plan.id === R.bestId; })[0];
     var name = householdName();
     el("title").textContent = name ? name + "'s Roth Checkup" : "Your Roth Checkup";
-    document.title = (name ? name + " · " : "") + "15-Minute Roth Checkup · Yields4U";
+    document.title = (SCRIPT_VIEW ? "Script · " : "") + (name ? name + " · " : "") + "15-Minute Roth Checkup";
 
     var olderBY = Math.min(a.birthYear1, a.birthYear2);
     var rmdAge = E.rmdStartAge(olderBY), rmdYear = olderBY + rmdAge, runway = rmdYear - START;
@@ -999,6 +1097,7 @@ body.rep-on .rep { display: block; }
         "Same income at age " + peakRow.olderAge + ", one tax return: the survivor's top bracket jumps from " + pct(w.mfj) + " to " + pct(w.single) + ".", S.who === "protector") +
       tile("The ten-year fuse", k(heirNone),
         "Tax your kids would owe emptying the inherited IRA within ten years (at " + pct(a.heirTaxRate) + ", today's dollars). On the " + sel.plan.short + ": " + k(heirSel) + ".", S.who === "steward");
+    document.querySelectorAll("#heirChips button").forEach(function (b) { b.classList.toggle("on", Number(b.getAttribute("data-r")) === Math.round(a.heirTaxRate * 100)); });
 
     // 3. Headroom
     var base = R.head.irmaa.base;
@@ -1018,10 +1117,24 @@ body.rep-on .rep { display: block; }
       { name: "Top of the 24% bracket", v: R.head.b24.conversion }
     ];
     var maxR = Math.max.apply(null, rungs.map(function (r) { return r.v; }).concat([1]));
+    var conv = S.v.convThisYear || 0;
     el("ladder").innerHTML = rungs.map(function (r) {
+      var left = r.v - conv;
+      var sub = conv > 0 && r.v > 0 ? (left >= 0 ? "<small>" + k(left) + " left after yours</small>" : '<small class="over">yours is ' + k(-left) + " over</small>") : "";
       return '<div class="rung ' + (r.cls || "") + '"><div class="name">' + r.name + '</div><div class="bar"><i style="width:' + Math.max(0, r.v / maxR * 100).toFixed(1) + '%"></i></div>' +
-        '<div class="amt' + (r.v <= 0 ? " zero" : "") + '">' + (r.v > 0 ? k(r.v) : "Already past") + "</div></div>";
+        '<div class="amt' + (r.v <= 0 ? " zero" : "") + '">' + (r.v > 0 ? k(r.v) : "Already past") + sub + "</div></div>";
     }).join("");
+    var pc = el("planCheck"), C = R.check;
+    pc.style.display = C ? "" : "none";
+    if (C) {
+      var overLine = C.magi - C.line;
+      pc.className = "callout " + (C.tier ? "warn" : "ok");
+      pc.innerHTML = "<b>Checking your " + k(C.amount) + " for " + START + ":</b> it tops out in the " + pct(C.rate) + " bracket and adds about " + k(Math.max(0, C.extraTax)) + " of tax. " +
+        (C.tier
+          ? "Income for Medicare comes to about " + k(C.magi) + " — " + k(overLine) + " over the first surcharge line (tier " + C.tier + "), which raises premiums two years later. Under-the-line room is " + k(R.head.irmaa.conversion) + "."
+          : "Income for Medicare comes to about " + k(C.magi) + " — " + k(-overLine) + " under the first surcharge line. No Medicare surcharge.") +
+        (C.capped ? " (Capped at what's in the IRA after this year's RMD.)" : "");
+    }
     var today = new Date(), dec31 = new Date(today.getFullYear(), 11, 31);
     var days = Math.max(0, Math.ceil((dec31 - today) / 86400000));
     el("deadline").innerHTML = "<b>Conversions must be completed by December 31</b> — there's no April grace period. " +
@@ -1097,17 +1210,11 @@ body.rep-on .rep { display: block; }
          "Count every dollar of income on your 1040 before you convert: it sets the bracket your conversion lands in.",
          "If you do convert: RMD first, pay the tax from outside money, finish by December 31."];
     el("nextList").innerHTML = nl.map(function (t) { return "<li>" + t + "</li>"; }).join("");
-    var rt, rb;
-    if (fired.length) { rt = "Hold — the gate fired"; rb = "Don't pitch the plan today. Send the handbook, set a check-in for when the event passes (move, sale, gift)."; }
-    else if (adv < 25000 || a.iraBalance < 300000) { rt = "Honest no — nurture"; rb = "Best plan keeps only " + k(adv) + ". Say so. Offer the handbook and an annual checkup. Don't quote the $2,500 plan."; }
-    else { rt = "Fit — pitch the $2,500 Roth Plan, book meeting 2 now"; rb = "Hook: the " + best.plan.short + " keeps about " + k(adv) + " more, and " + k(R.head.irmaa.conversion) + " of IRMAA-safe room expires Dec 31. Book meeting 2 before you hang up, send the intake form, tell them what they'll see: their 5/7/10-year schedule. Price only after they've seen this page."; }
-    if (routeFit && days < 45 && R.head.irmaa.conversion > 0) rb += " <b>Time-sensitive:</b> book meeting 2 within the week.";
-    el("routeTitle").textContent = rt;
-    el("routeBody").innerHTML = rb;
+    var route = fired.length ? "hold" : (adv < 25000 || a.iraBalance < 300000) ? "nurture" : "fit";
 
     // Full analysis link (same inputs)
     var p = new URLSearchParams();
-    if (S.names.first) p.set("firstName", S.names.first);
+    if (S.v.firstName) p.set("firstName", S.v.firstName);
     if (S.names.last) p.set("lastName", S.names.last);
     p.set("filingStatus", "MFJ");
     p.set("iraBalance", Math.round(a.iraBalance)); p.set("rothBalance", Math.round(a.rothBalance)); p.set("taxableBalance", Math.round(a.taxableBalance));
@@ -1118,7 +1225,10 @@ body.rep-on .rep { display: block; }
     el("fullLink").href = "roth-conversion-analysis.html?" + p.toString();
 
     S.recap = recap(R, sel, best, w, runway, rmdYear, days);
-    syncUrl();
+    var ctx = { R: R, a: a, sel: sel, best: best, adv: adv, w: w, heirNone: heirNone, runway: runway, rmdYear: rmdYear, rmdAge: rmdAge,
+                days: days, fired: fired, route: route, conv: conv, check: R.check, covered: covered };
+    renderScript(scriptSteps(ctx));
+    if (!SCRIPT_VIEW) { syncUrl(); broadcast(); }
   }
 
   function tile(label, big, sub, accent) {
@@ -1153,7 +1263,7 @@ body.rep-on .rep { display: block; }
         y: { beginAtZero: true, ticks: { callback: function (v) { return k(v); } }, title: { display: true, text: "RMD per year (future dollars)" } }
       }
     };
-    if (typeof Chart === "undefined") return;
+    if (typeof Chart === "undefined" || SCRIPT_VIEW) return;
     if (S.chart) { S.chart.data = data; S.chart.update(); }
     else S.chart = new Chart(el("rmdChart"), { type: "bar", data: data, options: opts });
   }
@@ -1176,6 +1286,168 @@ body.rep-on .rep { display: block; }
     return lines.join("\n");
   }
 
+  /* ---------- the call script (live numbers) ---------- */
+  var AGENDA = [
+    { id: "open", at: 0, label: "Open" }, { id: "numbers", at: 2, label: "Numbers" }, { id: "who", at: 4, label: "Who for" },
+    { id: "threats", at: 5, label: "Do nothing" }, { id: "room", at: 7, label: "This year" }, { id: "plans", at: 10, label: "How fast" },
+    { id: "gate", at: 12, label: "Should you?" }, { id: "close", at: 13, label: "Close" }
+  ];
+  function B(t) { return "<b>" + t + "</b>"; }
+  function scriptSteps(c) {
+    var a = c.a, R = c.R, first = esc(S.v.firstName || ""), sp = esc(S.v.spouseName || "") || "your spouse";
+    var room = B(k(R.head.irmaa.conversion)), b22 = B(k(R.head.b22.conversion));
+    var anyNeg = R.runs.some(function (r) { return r.m.advantageToday < 0; });
+    var steps = [];
+    steps.push({ id: "open", time: "0:00", title: "Open — set the 15 minutes",
+      say: ["Thanks for making the time" + (first ? ", " + first : "") + ". Here's how I'd like to use our 15 minutes: eight quick numbers, what doing nothing looks like, then your number for this year — how much you could convert without raising your Medicare premiums. At the end, you decide whether a full plan is worth it. Fair?"],
+      ask: ["What made you book this — what are you trying to decide this year?",
+            "Are you converting already? How much this year, and what ceiling are you using? <i>(Type it into “Converting in " + START + "”.)</i>"],
+      listen: ["Read the book, has a spreadsheet, already converting → skip the teaching. Say: “Then let's check your work.”",
+               "“My wife / husband”, “if I go first” → Protector. “The kids”, “the IRS isn't getting it” → Steward."],
+      avoid: ["Opening the deck or the tax-rate history.", "Any price before the close."] });
+    steps.push({ id: "numbers", time: "2:00", title: "Eight numbers",
+      say: ["Round numbers are fine — this is a checkup, not the plan."],
+      ask: ["How old are you both?", "All together, what's in IRAs and 401(k)s?", "Any Roth money?", "Brokerage and savings, outside the retirement accounts?",
+            "Social Security for both of you, per month — or what you expect?", "Roughly what do you spend in a year?",
+            "Last year's AGI — line 11 of the 1040. That's the number Medicare looks at."],
+      listen: ["Doesn't know AGI → add up Social Security, pension, IRA withdrawals, interest and dividends. Close is fine."] });
+    steps.push({ id: "who", time: "4:00", title: "Who it's for",
+      ask: ["If you had to pick one: is this mostly about protecting " + sp + " if something happens to you — or about what the kids inherit? <i>(Click the card.)</i>"],
+      say: [S.who === "protector"
+        ? "Then the number to watch is what " + sp + " pays filing alone. Let me show you."
+        : "Then the number to watch is what the kids owe on this IRA. Let me show you."] });
+    steps.push({ id: "threats", time: "5:00", title: "What doing nothing looks like",
+      say: [S.who === "protector"
+          ? "Here's the one that matters for you. Same income, one tax return: the survivor's top bracket goes from " + B(pct(c.w.mfj)) + " to " + B(pct(c.w.single)) + "."
+          : "Your kids would owe about " + B(k(c.heirNone)) + " in tax emptying this IRA within ten years — at " + pct(a.heirTaxRate) + ", in today's dollars.",
+        "And the required withdrawals start at age " + c.rmdAge + " whether you need the money or not."],
+      ask: ["What bracket do you think the kids will be in? <i>(Click it under the tiles — it moves every number.)</i>", "Does that match what you expected? <i>(Then stop talking.)</i>"],
+      avoid: ["Explaining all three tiles. Point at the one that matches step 3."] });
+    var roomSay = ["Here's your number for " + START + ": about " + room + " keeps you under the first Medicare surcharge line. Filling the 22% bracket would be " + b22 + "."];
+    if (c.check) roomSay.push("You're planning " + B(k(c.check.amount)) + ". That tops out at " + pct(c.check.rate) + (c.check.tier ? " and goes " + B(k(c.check.magi - c.check.line)) + " over the Medicare line — that raises premiums two years out." : " and stays under the Medicare line. That fits."));
+    roomSay.push("It has to be done by December 31 — " + c.days + " days. There's no April grace period.");
+    steps.push({ id: "room", time: "7:00", title: "Their number for this year — the result in advance",
+      say: roomSay,
+      ask: [c.check ? "Want to stay under the line, or is the surcharge worth it to you this year?" : "How does that compare to what you had in mind?"],
+      listen: ["If they only remember one number from this call, it's this one. Say it twice."] });
+    var plansSay = ["Same money, different speeds. On these round numbers, the " + c.best.plan.short + " keeps the most — about " + B(k(c.adv)) + " more for the family in today's dollars, by " + END_AGE + "."];
+    if (anyNeg) plansSay.push("The faster plans can show less: they push conversions into 24% and up, pay Medicare surcharges, and leave the low brackets empty in later years. Fast isn't free.");
+    steps.push({ id: "plans", time: "10:00", title: "How fast",
+      say: plansSay,
+      ask: ["Which of these feels like you?"],
+      avoid: ["“You'll save” / “you'll get”. Say “on these numbers” — it's an illustration."] });
+    steps.push({ id: "gate", time: "12:00", title: "Should you even? + paying the tax",
+      ask: ["Any reason your bracket would be lower later? A big medical bill or charitable gift coming? Moving to a no-tax state? Kids in a lower bracket than you? <i>(Tick any that apply.)</i>"],
+      say: c.fired.length
+        ? ["Then I wouldn't push a conversion this year. That's not the plan failing — that's the plan working."]
+        : ["Then the question isn't whether — it's how much and how fast.",
+           "Pay the tax from the brokerage, not by withholding from the conversion. On the " + c.sel.plan.short + ", that's about " + B(k(Math.max(0, c.sel.m.extraTax1) / 4)) + " a quarter in estimated payments."] });
+    var close = { id: "close", time: "13:00" };
+    if (c.route === "fit") {
+      close.title = "Close — fit: book meeting 2 now";
+      close.say = ["What I can't do in 15 minutes is put this on your actual tax return. That's the Roth Plan: your year-by-year schedule for the IRMAA-safe, 5, 7 and 10-year options, how much to convert before December 31, and where the tax comes from. Leibel builds it and walks you through it.",
+        "It's $2,500 to build, plus $500 a month while we're converting.",
+        "Let's get it on the calendar — I have [two specific times next week]. I'll send the intake form today so your numbers are ready."];
+      close.listen = ["Name the deliverable with the date: “On the 10th, Leibel brings your 5/7/10-year schedule.”"];
+      if (c.days < 45 && R.head.irmaa.conversion > 0) close.listen.push("<b>Time-sensitive:</b> " + c.days + " days to Dec 31 — book within the week.");
+    } else if (c.route === "nurture") {
+      close.title = "Close — honest no: nurture";
+      close.say = ["Honest answer: on these numbers, converting helps only a little — about " + B(k(c.adv)) + ". I'd rather tell you that than sell you a plan.",
+        "I'll send you the handbook and today's recap. Let's look again next year, before December — I'll put it on the calendar now."];
+      close.avoid = ["Quoting the $2,500 plan."];
+    } else {
+      close.title = "Close — hold: the gate fired";
+      close.say = ["Based on what you told me, I wouldn't convert this year. Let's talk again after [the move / the sale / the gift] — I'll put a date on the calendar now.",
+        "I'll send today's recap so you have the numbers."];
+      close.avoid = ["Pitching the plan today."];
+    }
+    close.avoid = (close.avoid || []).concat(["Ending on “I'll email you some materials” without a date on the calendar."]);
+    steps.push(close);
+    steps.push({ id: "objections", time: "Any", title: "If they say…", obj: [
+      ["“Send me something to look at.”", "Happy to — I'll send today's recap. What would you look for in it? … Then let's book 20 minutes so Leibel can walk you through the schedule on your numbers."],
+      ["“I need to talk to " + (S.who === "protector" ? sp : "my spouse / the kids") + ".”", "Of course. Let's book the next call with them on it — this is really about them."],
+      ["“I'm talking to other advisors.”", "Good. Ask each one two things: what's my IRMAA-safe number this year, and who on your team does the tax return? Ours is " + room + ", and we have an enrolled agent on the team."],
+      ["“I do this myself.”", "Then let's check your work — what number did you land on for this year? <i>(Type it into “Converting in " + START + "”.)</i>"],
+      ["“The break-even is after I'm gone.”", "Fair. Then ask who collects it: " + sp + " filing single, and the kids inheriting a Roth instead of a ten-year tax bill. If neither matters to you, a slower plan — or none — may be right."],
+      ["“Why do the faster plans show less?”", "They pay 24% or more now to avoid tax that would otherwise come out at 10–22% later. Fast isn't free — that's why the slower plan wins here."],
+      ["“That's expensive.”", "This year's decision is a " + room + " conversion. If the plan doesn't change what you'd do, don't buy it."]
+    ], avoid: ["“Tax-free to your kids” as a promise, or “you'll save $X”.", "“We time the market.”", "“Qualifying widow(er)” — that status needs a dependent child.", "Letting “licensed by the IRS” stand — correct it."] });
+    return steps;
+  }
+  function blk(name, cls, items) {
+    if (!items || !items.length) return "";
+    return '<div class="sblk ' + cls + '"><b>' + name + "</b><ul>" + items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul></div>";
+  }
+  function stepHtml(s) {
+    var body = blk("Say", "say", s.say) + blk("Ask", "ask", s.ask) + blk("Listen", "listen", s.listen);
+    if (s.obj) body += '<dl class="obj">' + s.obj.map(function (o) { return "<dt>" + o[0] + "</dt><dd>" + o[1] + "</dd>"; }).join("") + "</dl>";
+    body += blk(s.id === "objections" ? "Never say" : "Don't", "avoid", s.avoid);
+    return '<div class="sstep" id="ss_' + s.id + '"><div class="shead"><span class="stime">' + s.time + "</span>" + s.title + "</div>" + body + "</div>";
+  }
+  function renderScript(steps) {
+    var byId = {}; steps.forEach(function (s) { byId[s.id] = s; });
+    if (SCRIPT_VIEW) {
+      var R = S.res, name = householdName();
+      el("scriptPane").innerHTML =
+        '<div class="sp-top"><div class="row"><div><div class="eyebrow">15-Minute Roth Checkup · Script</div><h1>' + (esc(name) || "Call script") + '</h1></div>' +
+        '<span class="clock" id="clockScript">Start call</span></div>' +
+        '<div class="agenda">' + AGENDA.map(function (g) { return '<a href="#ss_' + g.id + '" data-id="' + g.id + '">' + g.at + "′ " + g.label + "</a>"; }).join("") + '<a href="#ss_objections">Objections</a></div></div>' +
+        '<div class="sp-live">This year: ' + B(k(R.head.irmaa.conversion)) + " under IRMAA · " + B(k(R.head.b22.conversion)) + " to fill 22% · keeps most: " + B(S.res.runs.filter(function (r) { return r.plan.id === R.bestId; })[0].plan.label) + "</div>" +
+        steps.map(stepHtml).join("");
+      tick();
+      return;
+    }
+    document.querySelectorAll(".rep[data-rep]").forEach(function (box) {
+      box.innerHTML = box.getAttribute("data-rep").split(" ").map(function (id) { return byId[id] ? stepHtml(byId[id]) : ""; }).join("");
+    });
+  }
+
+  /* ---------- call clock (shared by both windows through localStorage) ---------- */
+  var CLOCK_KEY = "rothCheckupCallStart";
+  function callStart() { var t = Number(localStorage.getItem(CLOCK_KEY)); return t && Date.now() - t < 4 * 3600000 ? t : null; }
+  function tick() {
+    var t0 = callStart(), mins = t0 ? (Date.now() - t0) / 60000 : null;
+    ["clockMain", "clockScript"].forEach(function (id) {
+      var c = el(id); if (!c) return;
+      if (mins === null) { c.textContent = "Start call"; c.classList.remove("late"); return; }
+      var m = Math.floor(mins), s = Math.floor((mins - m) * 60);
+      c.textContent = m + ":" + (s < 10 ? "0" : "") + s + " / 15";
+      c.classList.toggle("late", mins >= 15);
+    });
+    if (!SCRIPT_VIEW) return;
+    var cur = null;
+    AGENDA.forEach(function (g) { if (mins !== null && mins >= g.at) cur = g.id; });
+    var passed = true;
+    document.querySelectorAll(".agenda a[data-id]").forEach(function (a) {
+      var id = a.getAttribute("data-id");
+      if (id === cur) passed = false;
+      a.classList.toggle("now", id === cur);
+      a.classList.toggle("done", mins !== null && passed && id !== cur);
+    });
+    document.querySelectorAll("#scriptPane .sstep").forEach(function (s) { s.classList.toggle("now", s.id === "ss_" + cur); });
+  }
+  function toggleClock() {
+    if (callStart() && !confirm("Restart the call clock?")) return;
+    localStorage.setItem(CLOCK_KEY, String(Date.now()));
+    tick();
+  }
+  setInterval(tick, 1000);
+  window.addEventListener("storage", function (e) { if (e.key === CLOCK_KEY) tick(); });
+
+  /* ---------- script window sync ---------- */
+  var SCRIPT_VIEW = new URLSearchParams(location.search).get("view") === "script";
+  var chan = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("roth-checkup") : null;
+  function broadcast() {
+    if (chan) chan.postMessage({ state: { v: S.v, who: S.who, gate: S.gate, selected: S.selected, last: S.names.last } });
+  }
+  if (chan) chan.onmessage = function (e) {
+    var d = e.data || {};
+    if (SCRIPT_VIEW && d.state) {
+      S.v = d.state.v; S.who = d.state.who; S.gate = d.state.gate || {}; S.selected = d.state.selected; S.names.last = d.state.last || "";
+      S.res = compute(); render();
+    } else if (!SCRIPT_VIEW && d.hello) broadcast();
+  };
+
   /* ---------- wiring ---------- */
   var timer = null;
   function schedule() { clearTimeout(timer); timer = setTimeout(run, 200); }
@@ -1193,7 +1465,18 @@ body.rep-on .rep { display: block; }
   document.querySelectorAll("#gate input").forEach(function (c) {
     c.addEventListener("change", function () { S.gate[c.getAttribute("data-gate")] = c.checked; render(); });
   });
-  function setRep(on) { document.body.classList.toggle("rep-on", on); el("repToggle").textContent = "Rep notes: " + (on ? "on" : "off"); }
+  document.querySelectorAll("#heirChips button").forEach(function (b) {
+    b.addEventListener("click", function () { setField("heirTaxRate", Number(b.getAttribute("data-r"))); schedule(); });
+  });
+  el("clockMain").addEventListener("click", toggleClock);
+  document.addEventListener("click", function (e) { if (e.target && e.target.id === "clockScript") toggleClock(); });
+  el("scriptWin").addEventListener("click", function () {
+    var sp = new URLSearchParams(location.search); sp.set("view", "script"); sp.delete("rep");
+    var w = window.open(location.pathname + "?" + sp.toString(),
+      "rothCheckupScript", "width=560,height=920");
+    if (w) { w.focus(); setTimeout(broadcast, 800); } else toast("Allow pop-ups to open the script window");
+  });
+  function setRep(on) { document.body.classList.toggle("rep-on", on); el("repToggle").textContent = "Script on page: " + (on ? "on" : "off"); }
   el("repToggle").addEventListener("click", function () { setRep(!document.body.classList.contains("rep-on")); });
   document.addEventListener("keydown", function (e) {
     if ((e.key === "r" || e.key === "R") && !/input|textarea/i.test((e.target.tagName || ""))) setRep(!document.body.classList.contains("rep-on"));
@@ -1206,7 +1489,9 @@ body.rep-on .rep { display: block; }
   prefill();
   buildInputs();
   if (new URLSearchParams(location.search).get("rep") === "1") setRep(true);
+  if (SCRIPT_VIEW) { document.body.classList.add("script-view"); document.title = "Script · Roth Checkup"; }
   run();
+  if (SCRIPT_VIEW && chan) chan.postMessage({ hello: 1 });
   window.__checkup = S;
 })();
 </script>
