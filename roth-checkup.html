@@ -1562,11 +1562,14 @@ button.mini { margin-top: 5px; padding: 4px 8px; font-size: 10px; }
   var SCRIPT_VIEW = new URLSearchParams(location.search).get("view") === "script";
   var chan = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("roth-checkup") : null;
   // Both windows send their state on every change the user makes there; the other window applies it quietly.
+  // Windows only talk to their own pair: Present stamps a random session id on the cockpit it opens.
+  S.sid = new URLSearchParams(location.search).get("s") || null;
   function broadcast() {
-    if (chan && !S.remote) chan.postMessage({ state: { v: S.v, who: S.who, gate: S.gate, selected: S.selected, last: S.names.last, step: S.step, asked: S.asked, touched: !!S.touched } });
+    if (chan && !S.remote && S.sid) chan.postMessage({ sid: S.sid, state: { v: S.v, who: S.who, gate: S.gate, selected: S.selected, last: S.names.last, step: S.step, asked: S.asked, touched: !!S.touched } });
   }
   if (chan) chan.onmessage = function (e) {
     var d = e.data || {};
+    if (!S.sid || d.sid !== S.sid) return;
     if (d.state) {
       var st = d.state;
       S.remote = true;
@@ -1671,12 +1674,13 @@ button.mini { margin-top: 5px; padding: 4px 8px; font-size: 10px; }
   el("clockMain").addEventListener("click", toggleClock);
   document.addEventListener("click", function (e) { if (e.target && e.target.id === "clockScript") toggleClock(); });
   el("phoneBtn").addEventListener("click", function () {
-    var sp = new URLSearchParams(location.search); sp.set("view", "script"); sp.delete("rep"); sp.delete("present");
+    var sp = new URLSearchParams(location.search); sp.set("view", "script"); sp.delete("rep"); sp.delete("present"); sp.delete("s");
     location.href = location.pathname + "?" + sp.toString();
   });
   el("presentBtn").addEventListener("click", function () {
     S.step = "open"; setPresent(true);
-    var sp = new URLSearchParams(location.search); sp.set("view", "script"); sp.delete("rep"); sp.delete("present");
+    S.sid = Math.random().toString(36).slice(2, 10);
+    var sp = new URLSearchParams(location.search); sp.set("view", "script"); sp.set("s", S.sid); sp.delete("rep"); sp.delete("present");
     var w = window.open(location.pathname + "?" + sp.toString(), "rothCheckupScript", "width=600,height=940");
     if (w) setTimeout(broadcast, 900); else toast("Allow pop-ups so your script window can open");
   });
@@ -1710,7 +1714,7 @@ button.mini { margin-top: 5px; padding: 4px 8px; font-size: 10px; }
   S.remote = false;
   if (new URLSearchParams(location.search).get("present") === "1" && !SCRIPT_VIEW) setPresent(true);
   applyStep(false);
-  if (SCRIPT_VIEW && chan) chan.postMessage({ hello: 1 });
+  if (SCRIPT_VIEW && chan && S.sid) chan.postMessage({ sid: S.sid, hello: 1 });
   window.__checkup = S;
 })();
 </script>
