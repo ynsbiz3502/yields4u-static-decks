@@ -178,6 +178,14 @@ body.present .presnav { display: flex; }
 .cpnav span { flex: 1; font-size: 13px; color: var(--ink-600); text-align: center; }
 .cpnav span b { color: var(--ink-900); }
 .agenda a { cursor: pointer; }
+.field .in.dflt { background: var(--paper-100); border-style: dashed; }
+.field .in.dflt input { color: var(--ink-500); font-style: italic; }
+button.mini { margin-top: 5px; padding: 4px 8px; font-size: 10px; }
+.missing { background: var(--gold-400); color: var(--ink-900); border-radius: 4px; padding: 6px 10px; margin-bottom: 8px; font-weight: 600; }
+.cptools { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.cptools button, .cptools .btn { padding: 7px 10px; font-size: 11px; }
+.sblk.facts li { font-variant-numeric: tabular-nums; }
+.sblk.facts { background: var(--paper-100); border-radius: 6px; padding: 6px 8px; }
 .agenda a.on { background: var(--ink-900); border-color: var(--ink-900); color: var(--gold-400); }
 .fine { font-size: 12.5px; color: var(--ink-500); margin-top: 24px; line-height: 1.5; }
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink-900); color: var(--paper-0); padding: 10px 18px; border-radius: 6px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
@@ -201,7 +209,8 @@ body.present .presnav { display: flex; }
   <div class="toolbar">
     <span class="clock rep-only" id="clockMain" title="Click to start / restart the call clock">Start call</span>
     <button id="repToggle" title="Show the call script on this page (R)">Script on page: off</button>
-    <button id="presentBtn" class="primary" title="Share this window with the client; the script and inputs open in your own window">Present ↗</button>
+    <button id="phoneBtn" class="primary" title="Run the checkup on a phone call: script, questions and options in one window">Phone call</button>
+    <button id="presentBtn" title="Share this window with the client; the script and inputs open in your own window">Present ↗</button>
     <button id="copyRecap">Copy recap</button>
     <a class="btn" id="fullLink" target="_blank" rel="noopener">Full analysis ↗</a>
     <button onclick="window.print()">Print</button>
@@ -927,7 +936,7 @@ body.present .presnav { display: flex; }
   ];
   var NONE = { id: "none", label: "No conversions", type: "none" };
 
-  var S = { v: {}, who: "protector", selected: null, res: null, chart: null, names: { first: "", last: "" }, gate: {} };
+  var S = { asked: {}, v: {}, who: "protector", selected: null, res: null, chart: null, names: { first: "", last: "" }, gate: {} };
   var E = window.RothEngine;
 
   /* ---------- formatting ---------- */
@@ -946,13 +955,18 @@ body.present .presnav { display: flex; }
 
   /* ---------- inputs ---------- */
   function fmtCur(raw) { var d = String(raw).replace(/[^0-9]/g, "").replace(/^0+(?=\d)/, ""); return d === "" ? "" : Number(d).toLocaleString("en-US"); }
-  function parse(f, text) { var n = Number(String(text).replace(/[^0-9.]/g, "")); if (!isFinite(n)) n = 0; return f.kind === "pct" ? n / 100 : n; }
+  function parse(f, text) {
+    var t = String(text), n = Number(t.replace(/[^0-9.]/g, ""));
+    if (!isFinite(n)) n = 0;
+    if (f.kind === "cur") { if (/m/i.test(t)) n *= 1e6; else if (/k/i.test(t)) n *= 1e3; }
+    return f.kind === "pct" ? n / 100 : n;
+  }
 
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function inputBox(f) {
     var shown = f.kind === "cur" ? fmtCur(f.value) : String(f.value == null ? "" : f.value);
-    return '<div class="in">' + (f.kind === "cur" ? "<span>$</span>" : "<span></span>") +
-      '<input type="text" ' + (f.kind === "text" ? "" : 'inputmode="decimal" ') + 'autocomplete="off" id="in_' + f.key + '" value="' + esc(shown) + '">' +
+    return '<div class="in' + (f.main && !S.asked[f.key] ? " dflt" : "") + '">' + (f.kind === "cur" ? "<span>$</span>" : "<span></span>") +
+      '<input type="text" ' + (f.kind === "text" || f.kind === "cur" ? "" : 'inputmode="decimal" ') + 'autocomplete="off" id="in_' + f.key + '" value="' + esc(shown) + '">' +
       (f.kind === "pct" ? "<span>%</span>" : "") + "</div>";
   }
   function buildInputs() {
@@ -975,19 +989,38 @@ body.present .presnav { display: flex; }
     FIELDS.forEach(function (f) {
       var input = el("in_" + f.key);
       input.addEventListener("input", function () {
-        if (f.kind === "cur") input.value = fmtCur(input.value);
+        if (f.kind === "cur") { if (!/[km]/i.test(input.value)) input.value = fmtCur(input.value); }
         else if (f.kind !== "text") input.value = input.value.replace(/[^0-9.]/g, "");
         S.v[f.key] = f.kind === "text" ? input.value.trim() : parse(f, input.value);
+        markAsked(f.key, true);
         S.touched = true;
         schedule();
       });
+      if (f.kind === "cur") ["blur", "change"].forEach(function (ev) { input.addEventListener(ev, function () { if (/[km]/i.test(input.value)) input.value = fmtCur(Math.round(S.v[f.key] || 0)); }); });
       S.v[f.key] = f.kind === "pct" ? f.value / 100 : f.value;
     });
+  }
+  function addAgiButton() {
+    var i = el("in_priorYearMagi"); if (!i) return;
+    var b = document.createElement("button"); b.type = "button"; b.className = "mini"; b.textContent = "Don't know? Estimate it";
+    b.addEventListener("click", function () { setField("priorYearMagi", estimateAgi()); schedule(); toast("AGI estimated — confirm it if you can"); });
+    i.closest(".field").appendChild(b);
+  }
+  function markAsked(key, on) {
+    S.asked[key] = on;
+    var i = el("in_" + key); if (i) i.parentNode.classList.toggle("dflt", !on && !!FIELDS.filter(function (x) { return x.key === key && x.main; }).length);
+  }
+  // Rough AGI when they don't know it: taxable Social Security (85%) + pension + dividends + IRA money needed for spending.
+  function estimateAgi() {
+    var v = S.v, ss = (v.ssMonthly || 0) * 12;
+    var gap = Math.max(0, (v.spendingNeed || 0) - ss - (v.pension || 0));
+    return Math.round((0.85 * ss + (v.pension || 0) + (v.taxableBalance || 0) * (v.dividendYield || 0) + gap) / 1000) * 1000;
   }
   function setField(key, val) {
     var f = FIELDS.filter(function (x) { return x.key === key; })[0], input = el("in_" + key);
     S.v[key] = f.kind === "pct" ? val / 100 : val;
     if (input) input.value = f.kind === "cur" ? fmtCur(val) : String(val);
+    markAsked(key, true);
     S.touched = true;
   }
 
@@ -995,7 +1028,7 @@ body.present .presnav { display: flex; }
   function prefill() {
     var p = new URLSearchParams(location.search);
     function num(n) { var r = p.get(n); if (r == null || r === "") return null; var x = Number(String(r).replace(/[^0-9.\-]/g, "")); return isFinite(x) ? x : null; }
-    function set(key, val) { if (val == null) return; FIELDS.forEach(function (f) { if (f.key === key) f.value = val; }); }
+    function set(key, val) { if (val == null || val === "") return; FIELDS.forEach(function (f) { if (f.key === key) f.value = val; }); S.asked[key] = true; }
     set("firstName", p.get("firstName") || "");
     set("spouseName", p.get("spouseName") || p.get("spouseFirstName") || "");
     S.names.last = p.get("lastName") || "";
@@ -1015,7 +1048,9 @@ body.present .presnav { display: flex; }
 
   function syncUrl() {
     if (!S.touched) return;
-    var p = new URLSearchParams(location.search);
+    history.replaceState(null, "", location.pathname + "?" + stateParams(new URLSearchParams(location.search)).toString());
+  }
+  function stateParams(p) {
     ["agi", "ssYouMonthly", "ssSpouseMonthly", "socialSecurity", "auto"].forEach(function (x) { p.delete(x); });
     FIELDS.forEach(function (f) {
       var v = S.v[f.key];
@@ -1023,7 +1058,8 @@ body.present .presnav { display: flex; }
       p.set(f.key, f.kind === "pct" ? String(Math.round(v * 1000) / 10) : String(Math.round(v)));
     });
     p.set("who", S.who);
-    history.replaceState(null, "", location.pathname + "?" + p.toString());
+    if (S.names.last) p.set("lastName", S.names.last);
+    return p;
   }
 
   /* ---------- model ---------- */
@@ -1375,17 +1411,17 @@ body.present .presnav { display: flex; }
             "Last year's AGI — line 11 of the 1040. That's the number Medicare looks at."],
       listen: ["Doesn't know AGI → add up Social Security, pension, IRA withdrawals, interest and dividends. Close is fine."] });
     steps.push({ id: "who", time: "4:00", title: "Who it's for",
-      ask: ["If you had to pick one: is this mostly about protecting " + sp + " if something happens to you — or about what the kids inherit? <i>(Click the card.)</i>"],
+      ask: ["If you had to pick one: is this mostly about protecting " + sp + " if something happens to you — or about what the kids inherit? <i>(Pick below.)</i>"],
       say: [S.who === "protector"
-        ? "Then the number to watch is what " + sp + " pays filing alone. Let me show you."
-        : "Then the number to watch is what the kids owe on this IRA. Let me show you."] });
+        ? "Then the number to watch is what " + sp + " pays filing alone. Here's what that looks like on your numbers."
+        : "Then the number to watch is what the kids owe on this IRA. Here's what that looks like on your numbers."] });
     steps.push({ id: "threats", time: "5:00", title: "What doing nothing looks like",
       say: [S.who === "protector"
           ? "Here's the one that matters for you. Same income, one tax return: the survivor's top bracket goes from " + B(pct(c.w.mfj)) + " to " + B(pct(c.w.single)) + "."
           : "Your kids would owe about " + B(k(c.heirNone)) + " in tax emptying this IRA within ten years — at " + pct(a.heirTaxRate) + ", in today's dollars.",
         "And the required withdrawals start at age " + c.rmdAge + " whether you need the money or not."],
-      ask: ["What bracket do you think the kids will be in? <i>(Click it under the tiles — it moves every number.)</i>", "Does that match what you expected? <i>(Then stop talking.)</i>"],
-      avoid: ["Explaining all three tiles. Point at the one that matches step 3."] });
+      ask: ["What bracket do you think the kids will be in? <i>(Pick below — it moves every number.)</i>", "Does that match what you expected? <i>(Then pause and let them answer.)</i>"],
+      avoid: ["Reading all three. Use only the one that matches who it's for."] });
     var roomSay = ["Here's your number for " + START + ": about " + room + " keeps you under the first Medicare surcharge line. Filling the 22% bracket would be " + b22 + "."];
     if (c.check) roomSay.push("You're planning " + B(k(c.check.amount)) + ". That tops out at " + pct(c.check.rate) + (c.check.tier ? " and goes " + B(k(c.check.magi - c.check.line)) + " over the Medicare line — that raises premiums two years out." : " and stays under the Medicare line. That fits."));
     roomSay.push("It has to be done by December 31 — " + c.days + " days. There's no April grace period.");
@@ -1429,6 +1465,24 @@ body.present .presnav { display: flex; }
     }
     close.avoid = (close.avoid || []).concat(["Ending on “I'll email you some materials” without a date on the calendar."]);
     steps.push(close);
+    var base = R.head.irmaa.base, none = R.none;
+    var firstRmd = none.rows.filter(function (x) { return x.rmd > 0; })[0] || none.rows[0];
+    var peak = none.rows.reduce(function (m, x) { return x.rmd > m.rmd ? x : m; }, none.rows[0]);
+    var F = {
+      threats: ["RMDs: " + k(firstRmd.rmd) + " at age " + firstRmd.olderAge + ", climbing to " + k(peak.rmd) + " at " + peak.olderAge,
+                "Widow's penalty: top bracket " + pct(c.w.mfj) + " → " + pct(c.w.single) + " filing single",
+                "Kids' tax on the inherited IRA: " + k(c.heirNone) + " at " + pct(a.heirTaxRate) + " (doing nothing, today's $)"],
+      room: ["Income they can't avoid: " + k(base.socialSecurity + base.pension + base.rmd + base.dividends) + " · bracket today " + pct(base.tax.marginalRate) + " · RMDs start " + c.rmdYear,
+             "Under IRMAA: " + k(R.head.irmaa.conversion) + " · top of 12%: " + k(R.head.b12.conversion) + " · 22%: " + k(R.head.b22.conversion) + " · 24%: " + k(R.head.b24.conversion)],
+      plans: R.runs.map(function (x) {
+        var m = x.m, conv = x.plan.type === "years" ? k(m.minConv) + "–" + k(m.maxConv) : k(m.firstConv);
+        return B(x.plan.label) + ": " + conv + "/yr × " + m.convYears + " yrs, top " + (m.peakRate ? pct(m.peakRate) : "—") + ", Medicare " + (m.extraIrmaa > 50 ? k(m.extraIrmaa) : "none") + " → family " + B(signedK(m.advantageToday)) + (x.plan.id === R.bestId ? " ★" : "");
+      }),
+      tax: ["Extra tax this year: " + k(Math.max(0, c.sel.m.extraTax1)) + " (" + k(Math.max(0, c.sel.m.extraTax1) / 4) + "/quarter) on the " + c.sel.plan.short,
+            "All conversion years: " + k(c.sel.m.extraTaxAll) + " · brokerage " + k(a.taxableBalance) + (c.covered >= 1 ? " covers it" : " covers about " + Math.round(c.covered * 100) + "%")]
+    };
+    if (c.check) F.room.push("Their " + k(c.check.amount) + ": top bracket " + pct(c.check.rate) + ", Medicare income " + k(c.check.magi) + (c.check.tier ? " — over the line, tier " + c.check.tier : " — under the line"));
+    steps.forEach(function (st) { if (F[st.id]) st.facts = F[st.id]; });
     steps.push({ id: "objections", time: "Any", title: "If they say…", obj: [
       ["“Send me something to look at.”", "Happy to — I'll send today's recap. What would you look for in it? … Then let's book 20 minutes so Leibel can walk you through the schedule on your numbers."],
       ["“I need to talk to " + (S.who === "protector" ? sp : "my spouse / the kids") + ".”", "Of course. Let's book the next call with them on it — this is really about them."],
@@ -1445,7 +1499,7 @@ body.present .presnav { display: flex; }
     return '<div class="sblk ' + cls + '"><b>' + name + "</b><ul>" + items.map(function (t) { return "<li>" + t + "</li>"; }).join("") + "</ul></div>";
   }
   function stepInner(s) {
-    var body = blk("Say", "say", s.say) + blk("Ask", "ask", s.ask) + blk("Listen", "listen", s.listen);
+    var body = blk("Numbers", "facts", s.facts) + blk("Say", "say", s.say) + blk("Ask", "ask", s.ask) + blk("Listen", "listen", s.listen);
     if (s.obj) body += '<dl class="obj">' + s.obj.map(function (o) { return "<dt>" + o[0] + "</dt><dd>" + o[1] + "</dd>"; }).join("") + "</dl>";
     body += blk(s.id === "objections" ? "Never say" : "Don't", "avoid", s.avoid);
     return '<div class="shead"><span class="stime">' + s.time + "</span>" + s.title + "</div>" + body;
@@ -1455,8 +1509,12 @@ body.present .presnav { display: flex; }
     var byId = {}; steps.forEach(function (s) { byId[s.id] = s; });
     if (SCRIPT_VIEW) {
       var R = S.res;
-      el("cpName").textContent = householdName() || "Call script";
-      el("cpLive").innerHTML = "This year: " + B(k(R.head.irmaa.conversion)) + " under IRMAA · " + B(k(R.head.b22.conversion)) + " to fill 22% · keeps most: " + B(R.runs.filter(function (r) { return r.plan.id === R.bestId; })[0].plan.label);
+      el("cpName").textContent = householdName() || "New call";
+      var sp2 = stateParams(new URLSearchParams()); sp2.delete("view");
+      el("cpPage").href = location.pathname + "?" + sp2.toString();
+      var SHORT = { age: "ages", iraBalance: "IRA total", rothBalance: "Roth", taxableBalance: "brokerage", ssMonthly: "Social Security", spendingNeed: "spending", priorYearMagi: "last year's AGI", convThisYear: "this year's conversion" };
+      var missing = Object.keys(SHORT).filter(function (key) { return !S.asked[key] && !(key === "age" && S.asked.spouseAge); }).map(function (key) { return SHORT[key]; });
+      el("cpLive").innerHTML = (missing.length ? '<div class="missing">Not asked yet (using placeholders): ' + missing.join(", ") + "</div>" : "") + "This year: " + B(k(R.head.irmaa.conversion)) + " under IRMAA · " + B(k(R.head.b22.conversion)) + " to fill 22% · keeps most: " + B(R.runs.filter(function (r) { return r.plan.id === R.bestId; })[0].plan.label);
       steps.forEach(function (s) { var t = document.querySelector("#ss_" + s.id + " .stxt"); if (t) t.innerHTML = stepInner(s); });
       el("cpPlans").innerHTML = R.runs.map(function (r) {
         return '<button data-id="' + r.plan.id + '"' + (r.plan.id === S.selected ? ' class="on"' : "") + ">" + r.plan.label + " · " + signedK(r.m.advantageToday) + "</button>";
@@ -1505,13 +1563,14 @@ body.present .presnav { display: flex; }
   var chan = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("roth-checkup") : null;
   // Both windows send their state on every change the user makes there; the other window applies it quietly.
   function broadcast() {
-    if (chan && !S.remote) chan.postMessage({ state: { v: S.v, who: S.who, gate: S.gate, selected: S.selected, last: S.names.last, step: S.step, touched: !!S.touched } });
+    if (chan && !S.remote) chan.postMessage({ state: { v: S.v, who: S.who, gate: S.gate, selected: S.selected, last: S.names.last, step: S.step, asked: S.asked, touched: !!S.touched } });
   }
   if (chan) chan.onmessage = function (e) {
     var d = e.data || {};
     if (d.state) {
       var st = d.state;
       S.remote = true;
+      S.linked = SCRIPT_VIEW || S.linked; S.asked = st.asked || S.asked;
       S.v = st.v; S.who = st.who; S.gate = st.gate || {}; S.selected = st.selected; S.names.last = st.last || ""; S.touched = S.touched || st.touched;
       S.res = compute(); render(); refreshInputs();
       if (st.step && st.step !== S.step) { S.step = st.step; applyStep(true); }
@@ -1526,18 +1585,19 @@ body.present .presnav { display: flex; }
       i.value = f.kind === "cur" ? fmtCur(Math.round(v || 0)) : f.kind === "pct" ? String(Math.round(v * 1000) / 10) : String(v == null ? "" : v);
     });
     document.querySelectorAll("#gate input").forEach(function (c) { c.checked = !!S.gate[c.getAttribute("data-gate")]; });
+    FIELDS.forEach(function (f) { if (f.main) markAsked(f.key, !!S.asked[f.key]); });
   }
 
   /* ---------- steps: which part is on the client's screen ---------- */
   var STEP_IDS = ["open", "numbers", "who", "threats", "room", "plans", "gate", "tax", "close"];
-  var STEP_LABELS = { open: "Agenda", numbers: "Your numbers", who: "Who for", threats: "Do nothing", room: "This year", plans: "How fast", gate: "Should you?", tax: "The tax", close: "Next" };
+  var STEP_LABELS = { open: "Open", numbers: "Your numbers", who: "Who for", threats: "Do nothing", room: "This year", plans: "How fast", gate: "Should you?", tax: "The tax", close: "Next" };
   S.step = "open";
   function applyStep(fromRemote) {
     document.querySelectorAll("section.step").forEach(function (sec) { sec.classList.toggle("cur", sec.getAttribute("data-step") === S.step); });
     document.querySelectorAll("#presnav a[data-id], .agenda a[data-id]").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-id") === S.step); });
     if (SCRIPT_VIEW) {
       document.querySelectorAll("#scriptPane .sstep").forEach(function (x) { x.classList.toggle("now", x.id === "ss_" + S.step); });
-      el("cpShowing").innerHTML = "On their screen: <b>" + STEP_LABELS[S.step] + "</b>";
+      el("cpShowing").innerHTML = (S.linked ? "On their screen: " : "Step " + (STEP_IDS.indexOf(S.step) + 1) + " of " + STEP_IDS.length + ": ") + "<b>" + STEP_LABELS[S.step] + "</b>";
       var tgt = el("ss_" + S.step);
       if (tgt) window.scrollTo({ top: tgt.getBoundingClientRect().top + window.scrollY - el("cpTop").offsetHeight - 8, behavior: "smooth" });
     } else if (document.body.classList.contains("present")) {
@@ -1562,8 +1622,8 @@ body.present .presnav { display: flex; }
     document.body.classList.add("script-view");
     var pane = el("scriptPane");
     pane.innerHTML =
-      '<div class="sp-top" id="cpTop"><div class="row"><div><div class="eyebrow">Rep cockpit · only you see this</div><h1 id="cpName">Call script</h1></div>' +
-      '<span class="clock" id="clockScript">Start call</span></div>' +
+      '<div class="sp-top" id="cpTop"><div class="row"><div><div class="eyebrow">Roth Checkup · call mode · only you see this</div><h1 id="cpName">Call script</h1></div>' +
+      '<div class="cptools"><button id="cpRecap" title="Copy a plain-text recap to paste into an email">Copy recap</button><a class="btn" id="cpPage" target="_blank" rel="noopener" title="The full client page with these numbers">Client page ↗</a><span class="clock" id="clockScript">Start call</span></div></div>' +
       '<div class="cpnav"><button id="cpPrev">◀ Back</button><span id="cpShowing"></span><button class="primary" id="cpNext">Next ▶</button></div>' +
       '<div class="agenda">' + AGENDA.map(function (g) { return '<a data-id="' + g.id + '">' + Math.floor(g.at) + "′ " + g.label + "</a>"; }).join("") + '<a data-jump="objections">Objections</a></div></div>' +
       '<div class="sp-live" id="cpLive"></div>' +
@@ -1576,6 +1636,9 @@ body.present .presnav { display: flex; }
     var pp = document.createElement("div"); pp.className = "cpplans"; pp.id = "cpPlans"; put("plans", pp);
     put("gate", el("gate"));
     pp.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { S.selected = b.getAttribute("data-id"); render(); } });
+    el("cpRecap").addEventListener("click", function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(S.recap || "").then(function () { toast("Recap copied — paste it into your email"); }, function () { toast("Copy failed"); });
+    });
     el("cpPrev").addEventListener("click", function () { moveStep(-1); });
     el("cpNext").addEventListener("click", function () { moveStep(1); });
     pane.querySelector(".agenda").addEventListener("click", function (e) {
@@ -1607,6 +1670,10 @@ body.present .presnav { display: flex; }
   });
   el("clockMain").addEventListener("click", toggleClock);
   document.addEventListener("click", function (e) { if (e.target && e.target.id === "clockScript") toggleClock(); });
+  el("phoneBtn").addEventListener("click", function () {
+    var sp = new URLSearchParams(location.search); sp.set("view", "script"); sp.delete("rep"); sp.delete("present");
+    location.href = location.pathname + "?" + sp.toString();
+  });
   el("presentBtn").addEventListener("click", function () {
     S.step = "open"; setPresent(true);
     var sp = new URLSearchParams(location.search); sp.set("view", "script"); sp.delete("rep"); sp.delete("present");
@@ -1635,6 +1702,7 @@ body.present .presnav { display: flex; }
 
   prefill();
   buildInputs();
+  addAgiButton();
   if (new URLSearchParams(location.search).get("rep") === "1") setRep(true);
   if (SCRIPT_VIEW) buildCockpit();
   S.remote = SCRIPT_VIEW; // the cockpit waits for the client window's state instead of announcing its own
