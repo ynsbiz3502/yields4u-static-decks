@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>15-Minute Roth Checkup · Yields4U</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold-400: #E8A33D; --gold-600: #B1711B; --gold-50: #FBF3E1;
+  --ink-900: #0E0E0F; --ink-600: #4A4A4E; --ink-500: #6B6B70; --ink-200: #DCDCDE;
+  --paper-0: #FFFFFF; --paper-50: #FBF9F4; --paper-100: #F5F1E8; --paper-200: #EDE6D5;
+  --success: #2E7D5B; --danger: #A83B2E; --info: #2F5673;
+  --font-sans: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-body: 'Source Sans 3', system-ui, -apple-system, sans-serif;
+  --shadow: 0 4px 14px rgba(14,14,15,.07), 0 1px 3px rgba(14,14,15,.05);
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper-50); color: var(--ink-900); font-family: var(--font-body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 22px 64px; }
+header.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; border-bottom: 2px solid var(--ink-900); padding-bottom: 14px; margin-bottom: 26px; }
+.eyebrow { font-family: var(--font-sans); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-600); }
+h1 { font-family: var(--font-serif); font-size: 38px; line-height: 1.1; margin: 4px 0 0; }
+h2 { font-family: var(--font-serif); font-size: 26px; line-height: 1.2; margin: 0 0 4px; }
+h3 { font-family: var(--font-sans); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 8px; color: var(--ink-600); }
+.lede { color: var(--ink-600); margin: 0 0 16px; max-width: 760px; }
+.verdict { font-family: var(--font-serif); font-style: italic; font-size: 20px; margin: 10px 0 0; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
+button, .btn { font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; border: 1.5px solid var(--ink-900); background: var(--paper-0); color: var(--ink-900); padding: 9px 14px; border-radius: 4px; cursor: pointer; text-decoration: none; display: inline-block; }
+button.primary, .btn.primary { background: var(--ink-900); color: var(--paper-0); }
+button:hover, .btn:hover { border-color: var(--gold-600); }
+section.step { background: var(--paper-0); border: 1px solid var(--ink-200); border-radius: 8px; padding: 22px 24px; margin-bottom: 18px; box-shadow: var(--shadow); }
+.stepnum { display: inline-flex; width: 30px; height: 30px; border-radius: 50%; background: var(--ink-900); color: var(--gold-400); font-family: var(--font-sans); font-weight: 700; font-size: 14px; align-items: center; justify-content: center; margin-right: 10px; vertical-align: 4px; }
+.grid { display: grid; gap: 12px; }
+.g4 { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.g5 { grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); }
+@media (max-width: 900px) { .g4 { grid-template-columns: repeat(2, minmax(0,1fr)); } .g3 { grid-template-columns: 1fr; } }
+.field label { display: block; font-family: var(--font-sans); font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-600); margin-bottom: 4px; }
+.field .in { display: flex; align-items: center; border: 1px solid var(--ink-200); border-radius: 4px; background: var(--paper-0); }
+.field .in span { padding: 0 8px; color: var(--ink-500); font-size: 15px; }
+.field input[type=text] { border: 0; outline: 0; width: 100%; padding: 8px 8px 8px 0; font: inherit; font-size: 16px; background: transparent; }
+.field .in:focus-within { border-color: var(--gold-400); box-shadow: 0 0 0 3px var(--gold-50); }
+details.more { margin-top: 12px; }
+details.more summary { cursor: pointer; font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-600); }
+.tile { background: var(--paper-100); border-radius: 6px; padding: 14px 16px; }
+.tile .big { font-family: var(--font-serif); font-size: 28px; font-weight: 700; line-height: 1.15; }
+.tile .sub { font-size: 14px; color: var(--ink-600); }
+.tile.accent { background: var(--ink-900); color: var(--paper-0); }
+.tile.accent .sub { color: #C9C4B8; }
+.tile.accent .big { color: var(--gold-400); }
+.seg { display: inline-flex; border: 1.5px solid var(--ink-900); border-radius: 4px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; }
+.seg button.on { background: var(--ink-900); color: var(--gold-400); }
+.choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.choice .opt { border: 1.5px solid var(--ink-200); border-radius: 6px; padding: 14px 16px; cursor: pointer; background: var(--paper-0); }
+.choice .opt.on { border-color: var(--gold-400); background: var(--gold-50); }
+.choice .opt b { font-family: var(--font-serif); font-size: 20px; display: block; }
+/* headroom ladder */
+.ladder { margin-top: 6px; }
+.rung { display: grid; grid-template-columns: 190px 1fr 120px; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--paper-200); }
+.rung:last-child { border-bottom: 0; }
+.rung .name { font-family: var(--font-sans); font-size: 13px; font-weight: 700; }
+.rung .bar { height: 14px; background: var(--paper-100); border-radius: 7px; overflow: hidden; }
+.rung .bar i { display: block; height: 100%; background: var(--gold-400); border-radius: 7px; }
+.rung.irmaa .bar i { background: var(--info); }
+.rung .amt { text-align: right; font-family: var(--font-serif); font-size: 20px; font-weight: 700; }
+.rung .amt.zero { color: var(--ink-500); font-size: 15px; font-family: var(--font-body); font-weight: 600; }
+@media (max-width: 700px) { .rung { grid-template-columns: 1fr 100px; } .rung .bar { display: none; } }
+/* plan cards */
+.plan { border: 1.5px solid var(--ink-200); border-radius: 8px; padding: 14px 14px 12px; cursor: pointer; background: var(--paper-0); position: relative; display: flex; flex-direction: column; gap: 6px; }
+.plan.on { border-color: var(--ink-900); box-shadow: 0 0 0 2px var(--gold-400); }
+.plan .badge { position: absolute; top: -10px; left: 12px; background: var(--gold-400); color: var(--ink-900); font-family: var(--font-sans); font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 2px 8px; border-radius: 10px; }
+.plan .pname { font-family: var(--font-serif); font-size: 19px; font-weight: 700; line-height: 1.2; }
+.plan .pblurb { font-size: 13px; color: var(--ink-600); min-height: 36px; }
+.plan dl { margin: 4px 0 0; display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; font-size: 13px; line-height: 1.3; }
+.plan dt { color: var(--ink-600); }
+.plan dd { margin: 0; text-align: right; font-weight: 700; }
+.plan .keep { margin-top: auto; border-top: 1px solid var(--paper-200); padding-top: 8px; font-size: 13px; color: var(--ink-600); }
+.plan .keep b { display: block; font-family: var(--font-serif); font-size: 22px; color: var(--ink-900); }
+.plan .keep b.neg { color: var(--danger); }
+.legend { display: flex; gap: 18px; font-family: var(--font-sans); font-size: 12px; font-weight: 700; margin: 16px 0 6px; }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; }
+.chartbox { position: relative; height: 260px; }
+/* gate */
+.gate label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--paper-200); cursor: pointer; }
+.gate input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--ink-900); }
+.callout { border-left: 4px solid var(--gold-400); background: var(--gold-50); padding: 12px 16px; border-radius: 0 6px 6px 0; margin-top: 12px; }
+.callout.warn { border-color: var(--danger); background: #F8E9E6; }
+.callout.ok { border-color: var(--success); background: #E7F2EC; }
+ul.tight { margin: 6px 0 0; padding-left: 20px; }
+ul.tight li { margin: 3px 0; }
+/* rep layer */
+.rep { display: none; background: #EEF3F7; border: 1px dashed var(--info); color: #1F3D52; border-radius: 6px; padding: 10px 14px; font-size: 14px; margin-top: 12px; }
+.rep b.tag { font-family: var(--font-sans); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--info); display: block; margin-bottom: 2px; }
+body.rep-on .rep { display: block; }
+.route { font-family: var(--font-serif); font-size: 21px; font-weight: 700; margin: 2px 0 6px; }
+.fine { font-size: 12.5px; color: var(--ink-500); margin-top: 24px; line-height: 1.5; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink-900); color: var(--paper-0); padding: 10px 18px; border-radius: 6px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.show { opacity: 1; }
+@media print {
+  body { background: #fff; font-size: 13px; }
+  .toolbar, .inputs-step, .rep, details.more, .gate-step .gate { display: none !important; }
+  section.step { box-shadow: none; break-inside: avoid; padding: 12px 14px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div>
+    <div class="eyebrow">Yields4U · 15-Minute Roth Checkup · 2026</div>
+    <h1 id="title">Your Roth Checkup</h1>
+    <p class="verdict" id="headline">Should you convert? How much? How fast?</p>
+  </div>
+  <div class="toolbar">
+    <button id="repToggle" title="Show the rep's script (R)">Rep notes: off</button>
+    <button id="copyRecap">Copy recap</button>
+    <a class="btn" id="fullLink" target="_blank" rel="noopener">Full analysis ↗</a>
+    <button class="primary" onclick="window.print()">Print</button>
+  </div>
+</header>
+
+<!-- 0. Inputs -->
+<section class="step inputs-step">
+  <h2><span class="stepnum">0</span>Your numbers</h2>
+  <p class="lede">Eleven numbers. Round is fine — this is a checkup, not the plan.</p>
+  <div class="grid g4" id="inputsMain"></div>
+  <details class="more"><summary>Assumptions</summary><div class="grid g4" id="inputsMore" style="margin-top:12px"></div></details>
+  <div class="rep"><b class="tag">Minutes 0–3 · Rep</b>Open with: <i>What are you trying to decide this year?</i> Then confirm the boxes. Ask for last year's AGI from line 11 of the 1040 — that sets IRMAA. Don't present yet.</div>
+</section>
+
+<!-- 1. Who for -->
+<section class="step">
+  <h2><span class="stepnum">1</span>Who are you converting for?</h2>
+  <p class="lede">Before any account, any number. It sets how much, how fast, and who collects the prize.</p>
+  <div class="choice" id="whoChoice">
+    <div class="opt" data-who="protector"><b>The Protector</b>Shield my spouse from the widow's penalty — the same income taxed in single-filer brackets.</div>
+    <div class="opt" data-who="steward"><b>The Steward</b>Keep the IRS out of the kids' inheritance — the ten-year fuse on an inherited IRA.</div>
+  </div>
+  <p class="verdict" id="whoLine"></p>
+</section>
+
+<!-- 2. Threats -->
+<section class="step">
+  <h2><span class="stepnum">2</span>What happens if you do nothing?</h2>
+  <p class="lede">The left column. Doing nothing and deciding later are the same column.</p>
+  <div class="grid g3" id="threats"></div>
+  <div class="rep"><b class="tag">Minutes 3–6 · Rep</b>Point at the one tile that matches their answer to step 1. One sentence each, no more. The goal is the reaction, not the lecture.</div>
+</section>
+
+<!-- 3. Headroom -->
+<section class="step">
+  <h2><span class="stepnum">3</span>How much room do you have this year?</h2>
+  <p class="lede">Ceiling minus floor equals headroom. Your floor is the income landing whether you like it or not — Social Security, pension, RMDs, dividends. A conversion stacks on top of it.</p>
+  <div class="grid g4" id="floorTiles"></div>
+  <div class="ladder" id="ladder"></div>
+  <div class="callout" id="deadline"></div>
+  <div class="rep"><b class="tag">Minutes 6–9 · Rep</b>This is the result-in-advance. Say the IRMAA number out loud: <i>You could convert about this much this year without touching your Medicare premiums.</i> That's the answer they came for.</div>
+</section>
+
+<!-- 4. Plans -->
+<section class="step">
+  <h2><span class="stepnum">4</span>How fast? Five ways to do it</h2>
+  <p class="lede">Same money, different speed. Faster empties the IRA sooner and shrinks the RMDs — but each year's conversion lands in a higher bracket. Tap a plan.</p>
+  <div class="grid g5" id="plans"></div>
+  <div class="legend"><span><i style="background:#8F8F94"></i>RMDs if you do nothing</span><span><i style="background:#E8A33D"></i>RMDs on <span id="legendPlan">the selected plan</span></span></div>
+  <div class="chartbox"><canvas id="rmdChart"></canvas></div>
+  <p class="verdict" id="planLine"></p>
+</section>
+
+<!-- 5. Gate + break-even -->
+<section class="step gate-step">
+  <h2><span class="stepnum">5</span>Should you even?</h2>
+  <p class="lede">Someone who only ever tells you to act isn't worth trusting. If any of these is true, the answer might be smaller — or not this year.</p>
+  <div class="gate" id="gate">
+    <label><input type="checkbox" data-gate="lower">Your bracket later will actually be <b>lower</b> than today's.</label>
+    <label><input type="checkbox" data-gate="deduction">A big deductible event is coming — large medical bills, a large charitable gift.</label>
+    <label><input type="checkbox" data-gate="move">You're moving to a no-income-tax state soon.</label>
+    <label><input type="checkbox" data-gate="heirs">Your heirs are in a <b>lower</b> bracket than you, and you're not converting for a spouse.</label>
+  </div>
+  <div class="callout" id="gateLine"></div>
+  <div class="callout" id="breakeven"></div>
+</section>
+
+<!-- 6. Paying the tax -->
+<section class="step">
+  <h2><span class="stepnum">6</span>Where does the tax come from?</h2>
+  <p class="lede">The rule: pay the conversion tax from outside money — never by withholding it from the conversion.</p>
+  <div class="grid g3" id="taxTiles"></div>
+  <div class="callout" id="taxLine"></div>
+</section>
+
+<!-- 7. Next step -->
+<section class="step">
+  <h2><span class="stepnum">7</span>What's next?</h2>
+  <p class="lede" id="nextLede"></p>
+  <ul class="tight" id="nextList"></ul>
+  <div class="rep" id="routeBox"><b class="tag">Minutes 12–15 · Rep · Route</b><div class="route" id="routeTitle"></div><div id="routeBody"></div></div>
+</section>
+
+<p class="fine">Illustration only, not a projection or a promise. Built from the numbers entered on this page, federal tax law as of 2026 (indexed for inflation after 2026), married filing jointly, one combined IRA measured by the older spouse's age, a flat state rate on income other than Social Security, and the return, inflation and heir-tax assumptions shown. Dollar amounts on the plan cards are today's dollars except conversion amounts and RMDs, which are future dollars. Single-filer comparison applies 2026 single brackets to the same income. Actual results depend on markets, law changes and your full tax return. Yields4U is a fee-only registered investment adviser; this is not tax or legal advice. Conversions are irreversible.</p>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+/* =====================================================================
+   Yields4U Roth Conversion Engine
+   ---------------------------------------------------------------------
+   Pure functions only. No DOM access. The same file runs in Node (for
+   tests) and in the browser (inlined into the published report).
+
+   Scope and simplifications (all disclosed in the report):
+   - Married filing jointly for the whole projection.
+   - One combined traditional IRA, measured by the older spouse's age
+     for RMD purposes.
+   - Federal law as of 2026 (OBBBA): permanent TCJA brackets, $6,000
+     senior deduction per person for 2025–2028 only.
+   - Brackets, deductions and IRMAA thresholds indexed at the inflation
+     input after 2026. SS taxation thresholds are not indexed (by law).
+   - Indiana state + county tax as one flat rate. Indiana does not tax
+     Social Security.
+   ===================================================================== */
+(function (root) {
+  "use strict";
+
+  /* ---------------------------------------------------------------
+     1. Published tax tables
+     --------------------------------------------------------------- */
+
+  // Top of each ordinary bracket for MFJ (10%, 12%, 22%, 24%, 32%, 35%).
+  // Income above the last number is taxed at 37%.
+  var BRACKET_RATES = [0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37];
+
+  var TAX_TABLES = {
+    2025: {
+      bracketTops: [23850, 96950, 206700, 394600, 501050, 751600],
+      standardDeduction: 31500,
+      additional65PerPerson: 1600,
+      ltcgZeroTop: 96700,      // qualified dividends/LTCG taxed at 0% up to here
+      ltcgFifteenTop: 600050   // 15% up to here, 20% above
+    },
+    2026: {
+      bracketTops: [24800, 100800, 211400, 403550, 512450, 768700],
+      standardDeduction: 32200,
+      additional65PerPerson: 1650,
+      ltcgZeroTop: 98900,
+      ltcgFifteenTop: 613700
+    }
+  };
+
+  // 2026 Medicare IRMAA (MFJ). MAGI from two years earlier sets the premium.
+  // Surcharges are per person, per month, above the standard premium.
+  var IRMAA_2026 = {
+    magiThresholds: [218000, 274000, 342000, 410000, 750000],
+    partBSurcharge: [81.20, 202.90, 324.60, 446.30, 487.00],
+    partDSurcharge: [14.50, 37.50, 60.40, 83.30, 91.00]
+  };
+
+  var SENIOR_DEDUCTION = {
+    perPerson: 6000,
+    firstYear: 2025,
+    lastYear: 2028,
+    phaseoutStartMfj: 150000,
+    phaseoutRate: 0.06
+  };
+
+  var NIIT = { rate: 0.038, thresholdMfj: 250000 };
+
+  // Social Security taxation thresholds for MFJ. Fixed by statute.
+  var SS_BASE_MFJ = 32000;
+  var SS_ADJUSTED_BASE_MFJ = 44000;
+
+  // Uniform Lifetime Table (post-2022), ages 72–105.
+  var UNIFORM_LIFETIME = {
+    72: 27.4, 73: 26.5, 74: 25.5, 75: 24.6, 76: 23.7, 77: 22.9, 78: 22.0,
+    79: 21.1, 80: 20.2, 81: 19.4, 82: 18.5, 83: 17.7, 84: 16.8, 85: 16.0,
+    86: 15.2, 87: 14.4, 88: 13.7, 89: 12.9, 90: 12.2, 91: 11.5, 92: 10.8,
+    93: 10.1, 94: 9.5, 95: 8.9, 96: 8.4, 97: 7.8, 98: 7.3, 99: 6.8,
+    100: 6.4, 101: 6.0, 102: 5.6, 103: 5.2, 104: 4.9, 105: 4.6
+  };
+
+  // Indiana gives $1,000 per person plus $1,000 more per person 65+.
+  var INDIANA_EXEMPTION_PER_SENIOR = 2000;
+
+  var CAPITAL_LOSS_ORDINARY_LIMIT = 3000;
+
+  /* ---------------------------------------------------------------
+     2. Year parameters
+     --------------------------------------------------------------- */
+
+  /**
+   * Returns the tax parameters for a given year.
+   * 2025 and 2026 use the published tables. Later years scale the 2026
+   * table by the inflation assumption so bracket creep is not overstated.
+   */
+  function yearParams(year, inflation) {
+    if (year === 2025) return copyTable(TAX_TABLES[2025], IRMAA_2026, 1);
+    var factor = Math.pow(1 + inflation, Math.max(0, year - 2026));
+    return copyTable(TAX_TABLES[2026], IRMAA_2026, factor);
+  }
+
+  function copyTable(table, irmaa, factor) {
+    return {
+      bracketTops: table.bracketTops.map(function (t) { return t * factor; }),
+      standardDeduction: table.standardDeduction * factor,
+      additional65PerPerson: table.additional65PerPerson * factor,
+      ltcgZeroTop: table.ltcgZeroTop * factor,
+      ltcgFifteenTop: table.ltcgFifteenTop * factor,
+      irmaaThresholds: irmaa.magiThresholds.map(function (t) { return t * factor; })
+    };
+  }
+
+  /* ---------------------------------------------------------------
+     3. Individual tax calculations
+     --------------------------------------------------------------- */
+
+  /** Tax on ordinary taxable income using progressive brackets. */
+  function ordinaryIncomeTax(taxableOrdinary, bracketTops) {
+    var tax = 0;
+    var lowerEdge = 0;
+    for (var i = 0; i < BRACKET_RATES.length; i++) {
+      var upperEdge = i < bracketTops.length ? bracketTops[i] : Infinity;
+      if (taxableOrdinary <= lowerEdge) break;
+      var incomeInThisBracket = Math.min(taxableOrdinary, upperEdge) - lowerEdge;
+      tax += incomeInThisBracket * BRACKET_RATES[i];
+      lowerEdge = upperEdge;
+    }
+    return tax;
+  }
+
+  /** The bracket rate that applies to the last dollar of ordinary income. */
+  function marginalOrdinaryRate(taxableOrdinary, bracketTops) {
+    for (var i = 0; i < bracketTops.length; i++) {
+      if (taxableOrdinary < bracketTops[i]) return BRACKET_RATES[i];
+    }
+    return BRACKET_RATES[BRACKET_RATES.length - 1];
+  }
+
+  /**
+   * Federal income tax with qualified dividends and long-term gains
+   * stacked on top of ordinary income (the Qualified Dividends and
+   * Capital Gain Tax Worksheet).
+   */
+  function federalIncomeTax(taxableIncome, preferentialIncome, params) {
+    var preferential = Math.min(Math.max(0, preferentialIncome), taxableIncome);
+    var ordinary = taxableIncome - preferential;
+
+    var tax = ordinaryIncomeTax(ordinary, params.bracketTops);
+
+    // Preferential income fills the 0% band first, then 15%, then 20%.
+    var zeroRoom = Math.max(0, params.ltcgZeroTop - ordinary);
+    var atZero = Math.min(preferential, zeroRoom);
+
+    var fifteenRoom = Math.max(0, params.ltcgFifteenTop - Math.max(ordinary, params.ltcgZeroTop));
+    var atFifteen = Math.min(preferential - atZero, fifteenRoom);
+
+    var atTwenty = preferential - atZero - atFifteen;
+
+    return tax + atFifteen * 0.15 + atTwenty * 0.20;
+  }
+
+  /**
+   * Taxable Social Security for MFJ.
+   * provisional income = other AGI items + half of Social Security.
+   */
+  function taxableSocialSecurity(ssGross, otherIncome) {
+    var provisional = otherIncome + 0.5 * ssGross;
+    if (provisional <= SS_BASE_MFJ) return 0;
+
+    if (provisional <= SS_ADJUSTED_BASE_MFJ) {
+      return Math.min(0.5 * ssGross, 0.5 * (provisional - SS_BASE_MFJ));
+    }
+
+    var firstTier = Math.min(0.5 * ssGross, 0.5 * (SS_ADJUSTED_BASE_MFJ - SS_BASE_MFJ));
+    return Math.min(0.85 * ssGross, 0.85 * (provisional - SS_ADJUSTED_BASE_MFJ) + firstTier);
+  }
+
+  /** OBBBA senior deduction, 2025–2028, phased out at 6% of MAGI over $150k (MFJ). */
+  function seniorDeduction(year, magi, seniorCount) {
+    if (year < SENIOR_DEDUCTION.firstYear || year > SENIOR_DEDUCTION.lastYear) return 0;
+    var reduction = Math.max(0, magi - SENIOR_DEDUCTION.phaseoutStartMfj) * SENIOR_DEDUCTION.phaseoutRate;
+    var perPerson = Math.max(0, SENIOR_DEDUCTION.perPerson - reduction);
+    return perPerson * seniorCount;
+  }
+
+  /** Annual IRMAA surcharge for the household, based on MAGI from two years earlier. */
+  function irmaaAnnualSurcharge(magiTwoYearsAgo, thresholds, peopleOnMedicare) {
+    var tier = -1;
+    for (var i = 0; i < thresholds.length; i++) {
+      if (magiTwoYearsAgo > thresholds[i]) tier = i;
+    }
+    if (tier < 0) return 0;
+    var monthly = IRMAA_2026.partBSurcharge[tier] + IRMAA_2026.partDSurcharge[tier];
+    return monthly * 12 * peopleOnMedicare;
+  }
+
+  /** RMD start age under SECURE 2.0. */
+  function rmdStartAge(birthYear) {
+    if (birthYear >= 1960) return 75;
+    if (birthYear >= 1951) return 73;
+    return 72;
+  }
+
+  function rmdDivisor(age) {
+    if (age < 72) return null;
+    return UNIFORM_LIFETIME[Math.min(age, 105)];
+  }
+
+  /* ---------------------------------------------------------------
+     4. One year's full tax picture
+     --------------------------------------------------------------- */
+
+  /**
+   * Computes every tax number for one year.
+   *
+   * @param {object} y
+   *   year, inflation, stateRate, seniorCount (people 65+),
+   *   wages, pension, iraDistributions (RMD + extra withdrawals + conversion),
+   *   interest, qualifiedDividends, nonqualifiedDividends,
+   *   realizedLongTermGain, capitalLossCarryoverIn, socialSecurity,
+   *   passThroughIncome (S-corp K-1, can be negative)
+   */
+  function computeYearTax(y) {
+    var params = yearParams(y.year, y.inflation);
+
+    // Capital loss carryover: first offsets gains, then up to $3,000 of ordinary income.
+    var gains = Math.max(0, y.realizedLongTermGain || 0);
+    var carryIn = y.capitalLossCarryoverIn || 0;
+    var offsetAgainstGains = Math.min(carryIn, gains);
+    var remainingLoss = carryIn - offsetAgainstGains;
+    var offsetAgainstOrdinary = Math.min(CAPITAL_LOSS_ORDINARY_LIMIT, remainingLoss);
+    var carryOut = remainingLoss - offsetAgainstOrdinary;
+    var netLongTermGain = gains - offsetAgainstGains;
+    var capitalLine = netLongTermGain - offsetAgainstOrdinary; // Form 1040 line 7
+
+    var ordinaryItems =
+      (y.wages || 0) + (y.pension || 0) + (y.iraDistributions || 0) +
+      (y.interest || 0) + (y.passThroughIncome || 0);
+    var dividends = (y.qualifiedDividends || 0) + (y.nonqualifiedDividends || 0);
+
+    var incomeBeforeSocialSecurity = ordinaryItems + dividends + capitalLine;
+    var ssTaxable = taxableSocialSecurity(y.socialSecurity || 0, incomeBeforeSocialSecurity);
+    var agi = incomeBeforeSocialSecurity + ssTaxable;
+    var magi = agi; // no tax-exempt interest or foreign exclusions in this plan
+
+    var standard = params.standardDeduction + params.additional65PerPerson * y.seniorCount;
+    var senior = seniorDeduction(y.year, magi, y.seniorCount);
+    var totalDeduction = standard + senior;
+
+    var taxableIncome = Math.max(0, agi - totalDeduction);
+    var preferential = Math.min(taxableIncome, (y.qualifiedDividends || 0) + netLongTermGain);
+    var ordinaryTaxable = taxableIncome - preferential;
+
+    var federal = federalIncomeTax(taxableIncome, preferential, params);
+
+    var netInvestmentIncome = (y.interest || 0) + dividends + netLongTermGain;
+    var niit = Math.max(0, Math.min(netInvestmentIncome, magi - NIIT.thresholdMfj)) * NIIT.rate;
+
+    // Indiana: starts from federal AGI, removes taxable Social Security, applies exemptions.
+    var indianaBase = Math.max(0, agi - ssTaxable - INDIANA_EXEMPTION_PER_SENIOR * y.seniorCount);
+    var state = indianaBase * (y.stateRate || 0);
+
+    return {
+      params: params,
+      agi: agi,
+      magi: magi,
+      ssTaxable: ssTaxable,
+      standardDeduction: standard,
+      seniorDeduction: senior,
+      totalDeduction: totalDeduction,
+      taxableIncome: taxableIncome,
+      ordinaryTaxable: ordinaryTaxable,
+      preferentialIncome: preferential,
+      federalTax: federal,
+      niit: niit,
+      stateTax: state,
+      totalTax: federal + niit + state,
+      marginalRate: marginalOrdinaryRate(ordinaryTaxable, params.bracketTops),
+      capitalLossCarryoverOut: carryOut
+    };
+  }
+
+  /* ---------------------------------------------------------------
+     5. Multi-year projection
+     --------------------------------------------------------------- */
+
+  /**
+   * Conversion strategies. "target" says what the conversion is sized to reach.
+   *   none      – no conversions
+   *   bracket   – taxable income reaches the top of the chosen bracket
+   *   irmaa     – MAGI stays just under the first IRMAA threshold
+   */
+  var STRATEGIES = [
+    { id: "none",  label: "No conversions",          type: "none" },
+    { id: "b12",   label: "Fill the 12% bracket",    type: "bracket", bracketIndex: 1 },
+    { id: "irmaa", label: "Stay under IRMAA",        type: "irmaa" },
+    { id: "b22",   label: "Fill the 22% bracket",    type: "bracket", bracketIndex: 2 },
+    { id: "b24",   label: "Fill the 24% bracket",    type: "bracket", bracketIndex: 3 }
+  ];
+
+  var IRMAA_CUSHION = 2000; // stay this far under the threshold to absorb small surprises
+
+  /**
+   * Runs the cash-flow for one year given a conversion amount.
+   * Spending is funded in this order: Social Security, pension, RMD,
+   * dividends, then the taxable account, then extra IRA withdrawals,
+   * then Roth. Tax depends on the withdrawals and the withdrawals depend
+   * on the tax, so we repeat until the tax stops changing.
+   */
+  function solveYear(state, year, conversion, a) {
+    var yearIndex = year - a.startYear;
+    var olderAge = year - Math.min(a.birthYear1, a.birthYear2);
+    var seniorCount = (year - a.birthYear1 >= 65 ? 1 : 0) + (year - a.birthYear2 >= 65 ? 1 : 0);
+
+    var socialSecurity = a.socialSecurity * Math.pow(1 + a.ssCola, yearIndex);
+    var pension = a.pension;
+    var spendingNeed = a.spendingNeed * Math.pow(1 + a.inflation, yearIndex);
+
+    var divisor = olderAge >= rmdStartAge(Math.min(a.birthYear1, a.birthYear2)) ? rmdDivisor(olderAge) : null;
+    var rmd = divisor ? state.ira / divisor : 0;
+
+    var dividends = state.taxable * a.dividendYield;
+    var irmaa = state.irmaaDueByYear[year] || 0;
+
+    var iraRoomAfterRmdAndConversion = Math.max(0, state.ira - rmd - conversion);
+    var gainFraction = state.taxable > 0 ? Math.max(0, 1 - state.taxableBasis / state.taxable) : 0;
+
+    var estimatedTax = 0;
+    var result = null;
+
+    for (var pass = 0; pass < 60; pass++) {
+      var cashIn = socialSecurity + pension + rmd + dividends;
+      var cashOut = spendingNeed + estimatedTax + irmaa;
+      var shortfall = cashOut - cashIn;
+
+      var fromTaxable = 0, fromIra = 0, fromRoth = 0, surplus = 0;
+      if (shortfall <= 0) {
+        surplus = -shortfall;
+      } else {
+        fromTaxable = Math.min(shortfall, state.taxable);
+        var left = shortfall - fromTaxable;
+        fromIra = Math.min(left, iraRoomAfterRmdAndConversion);
+        left -= fromIra;
+        fromRoth = Math.min(left, state.roth + conversion);
+      }
+
+      var tax = computeYearTax({
+        year: year,
+        inflation: a.inflation,
+        stateRate: a.stateRate,
+        seniorCount: seniorCount,
+        pension: pension,
+        iraDistributions: rmd + fromIra + conversion,
+        qualifiedDividends: dividends,
+        realizedLongTermGain: fromTaxable * gainFraction,
+        capitalLossCarryoverIn: state.capitalLossCarryover,
+        socialSecurity: socialSecurity
+      });
+
+      result = {
+        year: year,
+        olderAge: olderAge,
+        socialSecurity: socialSecurity,
+        pension: pension,
+        spendingNeed: spendingNeed,
+        rmd: rmd,
+        dividends: dividends,
+        fromTaxable: fromTaxable,
+        fromIra: fromIra,
+        fromRoth: fromRoth,
+        surplus: surplus,
+        conversion: conversion,
+        irmaa: irmaa,
+        gainFraction: gainFraction,
+        tax: tax
+      };
+
+      if (Math.abs(tax.totalTax - estimatedTax) < 0.01) break;
+      estimatedTax = tax.totalTax;
+    }
+    return result;
+  }
+
+  /** Finds the largest conversion that keeps the chosen measure at or under the target. */
+  function sizeConversion(state, year, strategy, a) {
+    if (strategy.type === "none") return 0;
+    if (year > a.lastConversionYear) return 0;
+
+    // Checkup addition: empty the IRA in N even steps (each year's slice = what's left / years left).
+    if (strategy.type === "years") {
+      var yi = year - a.startYear;
+      if (yi >= strategy.years) return 0;
+      var oAge = year - Math.min(a.birthYear1, a.birthYear2);
+      var dv = oAge >= rmdStartAge(Math.min(a.birthYear1, a.birthYear2)) ? rmdDivisor(oAge) : null;
+      var rmdNow = dv ? state.ira / dv : 0;
+      return Math.floor(Math.max(0, state.ira - rmdNow) / (strategy.years - yi) / 100) * 100;
+    }
+
+    var params = yearParams(year, a.inflation);
+    var measure, target;
+    if (strategy.type === "bracket") {
+      measure = function (r) { return r.tax.taxableIncome; };
+      target = params.bracketTops[strategy.bracketIndex];
+    } else {
+      measure = function (r) { return r.tax.magi; };
+      target = params.irmaaThresholds[0] - IRMAA_CUSHION;
+    }
+
+    var olderAge = year - Math.min(a.birthYear1, a.birthYear2);
+    var divisor = olderAge >= rmdStartAge(Math.min(a.birthYear1, a.birthYear2)) ? rmdDivisor(olderAge) : null;
+    var rmd = divisor ? state.ira / divisor : 0;
+    var maxConversion = Math.max(0, state.ira - rmd);
+
+    if (measure(solveYear(state, year, 0, a)) >= target) return 0;
+    if (measure(solveYear(state, year, maxConversion, a)) <= target) return maxConversion;
+
+    var low = 0, high = maxConversion;
+    for (var i = 0; i < 50; i++) {
+      var mid = (low + high) / 2;
+      if (measure(solveYear(state, year, mid, a)) <= target) low = mid; else high = mid;
+    }
+    return Math.floor(low / 100) * 100; // round down to the nearest $100
+  }
+
+  /**
+   * Projects every year from startYear through endAge of the older spouse.
+   * @returns {{rows: object[], summary: object}}
+   */
+  function project(a, strategy) {
+    var state = {
+      ira: a.iraBalance,
+      roth: a.rothBalance,
+      taxable: a.taxableBalance,
+      taxableBasis: a.taxableBalance * (1 - a.unrealizedGainPct),
+      capitalLossCarryover: a.capitalLossCarryover,
+      irmaaDueByYear: {},
+      magiByYear: {}
+    };
+    state.magiByYear[a.startYear - 1] = a.priorYearMagi;
+
+    var rows = [];
+    var endYear = Math.min(a.birthYear1, a.birthYear2) + a.endAge;
+
+    // The prior year's MAGI sets IRMAA for startYear + 1.
+    state.irmaaDueByYear[a.startYear + 1] = irmaaFor(a.startYear + 1, a.priorYearMagi, a);
+
+    for (var year = a.startYear; year <= endYear; year++) {
+      var conversion = sizeConversion(state, year, strategy, a);
+      var r = solveYear(state, year, conversion, a);
+
+      // Update balances. Withdrawals come out at the start of the year; growth follows.
+      var iraAfter = (state.ira - r.rmd - r.fromIra - r.conversion) * (1 + a.returnRate);
+      var rothAfter = (state.roth + r.conversion - r.fromRoth) * (1 + a.returnRate);
+
+      var basisPortion = r.fromTaxable * (1 - r.gainFraction);
+      var taxableBeforeGrowth = state.taxable - r.fromTaxable + r.surplus;
+      var priceReturn = a.returnRate - a.dividendYield; // dividends were paid out as cash
+      var taxableAfter = taxableBeforeGrowth * (1 + priceReturn);
+      var basisAfter = state.taxableBasis - basisPortion + r.surplus;
+
+      state.ira = Math.max(0, iraAfter);
+      state.roth = Math.max(0, rothAfter);
+      state.taxable = Math.max(0, taxableAfter);
+      state.taxableBasis = Math.max(0, Math.min(basisAfter, state.taxable));
+      state.capitalLossCarryover = r.tax.capitalLossCarryoverOut;
+      state.magiByYear[year] = r.tax.magi;
+      state.irmaaDueByYear[year + 2] = irmaaFor(year + 2, r.tax.magi, a);
+
+      r.endIra = state.ira;
+      r.endRoth = state.roth;
+      r.endTaxable = state.taxable;
+      r.afterTaxWealth = state.taxable + state.roth + state.ira * (1 - a.heirTaxRate);
+      r.spendable = r.socialSecurity + r.pension + r.rmd + r.dividends + r.fromTaxable + r.fromIra + r.fromRoth - r.tax.totalTax - r.irmaa - r.surplus;
+      rows.push(r);
+    }
+
+    return { rows: rows, summary: summarize(rows, a, strategy) };
+  }
+
+  function irmaaFor(premiumYear, magi, a) {
+    var people = (premiumYear - a.birthYear1 >= 65 ? 1 : 0) + (premiumYear - a.birthYear2 >= 65 ? 1 : 0);
+    var thresholds = yearParams(premiumYear - 2, a.inflation).irmaaThresholds;
+    return irmaaAnnualSurcharge(magi, thresholds, people);
+  }
+
+  function summarize(rows, a, strategy) {
+    var totals = { federal: 0, state: 0, niit: 0, irmaa: 0, conversions: 0, rmds: 0 };
+    var discountedTaxes = 0;
+    var peakRate = 0;
+    rows.forEach(function (r, i) {
+      totals.federal += r.tax.federalTax;
+      totals.state += r.tax.stateTax;
+      totals.niit += r.tax.niit;
+      totals.irmaa += r.irmaa;
+      totals.conversions += r.conversion;
+      totals.rmds += r.rmd;
+      discountedTaxes += (r.tax.totalTax + r.irmaa) / Math.pow(1 + a.inflation, i);
+      peakRate = Math.max(peakRate, r.tax.marginalRate);
+    });
+    var last = rows[rows.length - 1];
+    var firstRmdRow = rows.filter(function (r) { return r.rmd > 0; })[0] || null;
+    var heirTax = last.endIra * a.heirTaxRate;
+    var lifetimeTaxes = totals.federal + totals.state + totals.niit + totals.irmaa;
+
+    return {
+      strategyId: strategy.id,
+      strategyLabel: strategy.label,
+      firstYearConversion: rows[0].conversion,
+      firstYearTax: rows[0].tax.totalTax,
+      totalConversions: totals.conversions,
+      lifetimeTaxes: lifetimeTaxes,
+      lifetimeTaxesToday: discountedTaxes,
+      heirTax: heirTax,
+      familyTaxes: lifetimeTaxes + heirTax,
+      irmaaTotal: totals.irmaa,
+      totalRmds: totals.rmds,
+      firstRmd: firstRmdRow ? firstRmdRow.rmd : 0,
+      firstRmdYear: firstRmdRow ? firstRmdRow.year : null,
+      peakMarginalRate: peakRate,
+      endIra: last.endIra,
+      endRoth: last.endRoth,
+      endTaxable: last.endTaxable,
+      afterTaxWealth: last.afterTaxWealth,
+      afterTaxWealthToday: last.afterTaxWealth / Math.pow(1 + a.inflation, rows.length - 1),
+      finalYear: last.year
+    };
+  }
+
+  /** Runs every strategy and marks the one that leaves the family the most after all taxes. */
+  function compareStrategies(a) {
+    var runs = STRATEGIES.map(function (s) { return project(a, s); });
+    var best = runs.reduce(function (acc, run) {
+      return run.summary.afterTaxWealth > acc.summary.afterTaxWealth ? run : acc;
+    }, runs[0]);
+    return { runs: runs, bestId: best.summary.strategyId };
+  }
+
+  /** Checkup addition: this year's conversion room for one strategy, plus the no-conversion baseline row. */
+  function firstYear(a, strategy) {
+    var state = {
+      ira: a.iraBalance, roth: a.rothBalance, taxable: a.taxableBalance,
+      taxableBasis: a.taxableBalance * (1 - a.unrealizedGainPct),
+      capitalLossCarryover: a.capitalLossCarryover, irmaaDueByYear: {}, magiByYear: {}
+    };
+    state.magiByYear[a.startYear - 1] = a.priorYearMagi;
+    var c = sizeConversion(state, a.startYear, strategy, a);
+    return { conversion: c, base: solveYear(state, a.startYear, 0, a), withConversion: solveYear(state, a.startYear, c, a) };
+  }
+
+  var api = {
+    firstYear: firstYear,
+    TAX_TABLES: TAX_TABLES,
+    IRMAA_2026: IRMAA_2026,
+    STRATEGIES: STRATEGIES,
+    yearParams: yearParams,
+    ordinaryIncomeTax: ordinaryIncomeTax,
+    federalIncomeTax: federalIncomeTax,
+    taxableSocialSecurity: taxableSocialSecurity,
+    seniorDeduction: seniorDeduction,
+    irmaaAnnualSurcharge: irmaaAnnualSurcharge,
+    rmdStartAge: rmdStartAge,
+    rmdDivisor: rmdDivisor,
+    computeYearTax: computeYearTax,
+    project: project,
+    compareStrategies: compareStrategies
+  };
+
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  else root.RothEngine = api;
+})(typeof window !== "undefined" ? window : this);
+</script>
+<script>
+(function () {
+  "use strict";
+  var START = 2026, END_AGE = 95;
+
+  var FIELDS = [
+    { key: "age",           label: "Your age",                 kind: "num",  value: 66,      main: true },
+    { key: "spouseAge",     label: "Spouse's age",             kind: "num",  value: 64,      main: true },
+    { key: "iraBalance",    label: "Traditional IRA / 401(k)", kind: "cur",  value: 1500000, main: true },
+    { key: "rothBalance",   label: "Roth balance",             kind: "cur",  value: 100000,  main: true },
+    { key: "taxableBalance",label: "Brokerage + bank",         kind: "cur",  value: 500000,  main: true },
+    { key: "ssMonthly",     label: "Social Security / month (both)", kind: "cur", value: 4000, main: true },
+    { key: "pension",       label: "Pension / annuity / year", kind: "cur",  value: 0,       main: true },
+    { key: "spendingNeed",  label: "Spending / year (after tax)", kind: "cur", value: 80000, main: true },
+    { key: "priorYearMagi", label: "Last year's AGI (IRMAA)",  kind: "cur",  value: 150000,  main: true },
+    { key: "stateRate",     label: "State income tax",         kind: "pct",  value: 0,       main: true },
+    { key: "returnRate",    label: "Investment return",        kind: "pct",  value: 7 },
+    { key: "inflation",     label: "Inflation",                kind: "pct",  value: 2.5 },
+    { key: "heirTaxRate",   label: "Kids' tax rate (inheriting)", kind: "pct",  value: 24, main: true },
+    { key: "dividendYield", label: "Brokerage dividend yield", kind: "pct",  value: 2 },
+    { key: "unrealizedGainPct", label: "Unrealized gain in brokerage", kind: "pct", value: 30 },
+    { key: "ssCola",        label: "Social Security COLA",     kind: "pct",  value: 2.5 },
+    { key: "capitalLossCarryover", label: "Capital loss carryover", kind: "cur", value: 0 }
+  ];
+
+  var PLANS = [
+    { id: "irmaa", label: "Stay under IRMAA",    short: "IRMAA-safe plan", type: "irmaa", blurb: "Convert up to the Medicare surcharge line, every year." },
+    { id: "b22",   label: "Fill the 22% bracket", short: "fill-22% plan", type: "bracket", bracketIndex: 2, blurb: "Fill the bracket to the brim, every year." },
+    { id: "y10",   label: "10-year plan", short: "10-year plan",        type: "years", years: 10, blurb: "Empty the IRA in 10 even steps." },
+    { id: "y7",    label: "7-year plan",         short: "7-year plan", type: "years", years: 7,  blurb: "Empty the IRA in 7 even steps." },
+    { id: "y5",    label: "5-year plan",         short: "5-year plan", type: "years", years: 5,  blurb: "Empty the IRA in 5 even steps." }
+  ];
+  var NONE = { id: "none", label: "No conversions", type: "none" };
+
+  var S = { v: {}, who: "protector", selected: null, res: null, chart: null, names: { first: "", last: "" }, gate: {} };
+  var E = window.RothEngine;
+
+  /* ---------- formatting ---------- */
+  function money(n) { var r = Math.round(n); return (r < 0 ? "−$" : "$") + Math.abs(r).toLocaleString("en-US"); }
+  function k(n) {
+    var a = Math.abs(n), s = n < 0 ? "−" : "";
+    if (a >= 1e6) return s + "$" + (a / 1e6).toFixed(a >= 1e7 ? 1 : 2) + "M";
+    if (a >= 1e3) return s + "$" + Math.round(a / 1e3) + "K";
+    return s + "$" + Math.round(a);
+  }
+  function signedK(n) { return Math.round(n) === 0 ? "$0" : (n > 0 ? "+" : "") + k(n); }
+  function pct(r) { return Math.round(r * 100) + "%"; }
+  function cap(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  function el(id) { return document.getElementById(id); }
+  function round100(n) { return Math.floor(n / 100) * 100; }
+
+  /* ---------- inputs ---------- */
+  function fmtCur(raw) { var d = String(raw).replace(/[^0-9]/g, "").replace(/^0+(?=\d)/, ""); return d === "" ? "" : Number(d).toLocaleString("en-US"); }
+  function parse(f, text) { var n = Number(String(text).replace(/[^0-9.]/g, "")); if (!isFinite(n)) n = 0; return f.kind === "pct" ? n / 100 : n; }
+
+  function buildInputs() {
+    var main = el("inputsMain"), more = el("inputsMore");
+    main.innerHTML = ""; more.innerHTML = "";
+    FIELDS.forEach(function (f) {
+      var w = document.createElement("div");
+      w.className = "field";
+      var shown = f.kind === "cur" ? fmtCur(f.value) : String(f.value);
+      w.innerHTML = '<label for="in_' + f.key + '">' + f.label + '</label><div class="in">' +
+        (f.kind === "cur" ? "<span>$</span>" : "<span></span>") +
+        '<input type="text" inputmode="decimal" autocomplete="off" id="in_' + f.key + '" value="' + shown + '">' +
+        (f.kind === "pct" ? "<span>%</span>" : "") + "</div>";
+      (f.main ? main : more).appendChild(w);
+      var input = w.querySelector("input");
+      input.addEventListener("input", function () {
+        if (f.kind === "cur") input.value = fmtCur(input.value);
+        else input.value = input.value.replace(/[^0-9.]/g, "");
+        S.v[f.key] = parse(f, input.value);
+        S.touched = true;
+        schedule();
+      });
+      S.v[f.key] = f.kind === "pct" ? f.value / 100 : f.value;
+    });
+  }
+
+  /* ---------- URL prefill (same keys the dashboard sends to the analysis deck) ---------- */
+  function prefill() {
+    var p = new URLSearchParams(location.search);
+    function num(n) { var r = p.get(n); if (r == null || r === "") return null; var x = Number(String(r).replace(/[^0-9.\-]/g, "")); return isFinite(x) ? x : null; }
+    function set(key, val) { if (val == null) return; FIELDS.forEach(function (f) { if (f.key === key) f.value = val; }); }
+    S.names.first = p.get("firstName") || "";
+    S.names.last = p.get("lastName") || "";
+    ["age", "spouseAge", "iraBalance", "rothBalance", "taxableBalance", "pension", "spendingNeed", "priorYearMagi",
+     "stateRate", "returnRate", "inflation", "heirTaxRate", "dividendYield", "unrealizedGainPct", "ssCola", "capitalLossCarryover"].forEach(function (key) { set(key, num(key)); });
+    if (num("agi") != null && num("priorYearMagi") == null) set("priorYearMagi", num("agi"));
+    // Social Security: ssMonthly wins; else the analysis-deck shorthands (monthly if < 12,000).
+    if (num("ssMonthly") != null) set("ssMonthly", num("ssMonthly"));
+    else if (num("ssYouMonthly") != null || num("ssSpouseMonthly") != null) {
+      var a = num("ssYouMonthly") || 0, b = num("ssSpouseMonthly") || 0;
+      var tot = (a >= 12000 ? a / 12 : a) + (b >= 12000 ? b / 12 : b);
+      set("ssMonthly", Math.round(tot));
+    } else if (num("socialSecurity") != null) set("ssMonthly", Math.round(num("socialSecurity") / 12));
+    if (num("age") != null && num("spouseAge") == null) set("spouseAge", num("age"));
+    var who = p.get("who"); if (who === "steward" || who === "protector") S.who = who;
+  }
+
+  function syncUrl() {
+    if (!S.touched) return;
+    var p = new URLSearchParams(location.search);
+    ["agi", "ssYouMonthly", "ssSpouseMonthly", "socialSecurity", "auto"].forEach(function (x) { p.delete(x); });
+    FIELDS.forEach(function (f) {
+      var v = S.v[f.key];
+      p.set(f.key, f.kind === "pct" ? String(Math.round(v * 1000) / 10) : String(Math.round(v)));
+    });
+    p.set("who", S.who);
+    history.replaceState(null, "", location.pathname + "?" + p.toString());
+  }
+
+  /* ---------- model ---------- */
+  function assumptions() {
+    var v = S.v;
+    var by1 = START - (v.age || 70), by2 = START - (v.spouseAge || v.age || 70);
+    var older = Math.min(by1, by2);
+    return {
+      startYear: START, endAge: END_AGE, priorYearMagi: v.priorYearMagi,
+      birthYear1: by1, birthYear2: by2,
+      iraBalance: v.iraBalance, rothBalance: v.rothBalance, taxableBalance: v.taxableBalance,
+      unrealizedGainPct: v.unrealizedGainPct, dividendYield: v.dividendYield, returnRate: v.returnRate,
+      inflation: v.inflation, ssCola: v.ssCola, socialSecurity: (v.ssMonthly || 0) * 12,
+      pension: v.pension, spendingNeed: v.spendingNeed, stateRate: v.stateRate,
+      capitalLossCarryover: v.capitalLossCarryover, heirTaxRate: v.heirTaxRate,
+      lastConversionYear: older + END_AGE
+    };
+  }
+
+  function metrics(run, none, a) {
+    var rows = run.rows, nrows = none.rows;
+    var convs = rows.map(function (r) { return r.conversion; });
+    var active = convs.filter(function (c) { return c > 0; });
+    var defl = Math.pow(1 + a.inflation, rows.length - 1);
+    var extraTaxAll = 0, convYears = 0;
+    rows.forEach(function (r, i) {
+      if (r.conversion > 0) { convYears++; extraTaxAll += Math.max(0, (r.tax.totalTax + r.irmaa) - (nrows[i].tax.totalTax + nrows[i].irmaa)); }
+    });
+    // Pulls ahead: first year after-tax wealth beats doing nothing, after having trailed.
+    var aheadAge = null, trailed = false;
+    for (var i = 0; i < rows.length; i++) {
+      var diff = rows[i].afterTaxWealth - nrows[i].afterTaxWealth;
+      if (diff < 0) trailed = true;
+      if (diff >= 0 && trailed && aheadAge === null) aheadAge = rows[i].olderAge;
+      if (diff < 0 && aheadAge !== null) aheadAge = null; // fell behind again
+    }
+    if (!trailed) aheadAge = rows[0].olderAge;
+    var neverAhead = rows[rows.length - 1].afterTaxWealth < nrows[nrows.length - 1].afterTaxWealth;
+    return {
+      firstConv: convs[0], minConv: active.length ? Math.min.apply(null, active) : 0, maxConv: active.length ? Math.max.apply(null, active) : 0,
+      convYears: convYears,
+      extraTax1: (rows[0].tax.totalTax + rows[0].irmaa) - (nrows[0].tax.totalTax + nrows[0].irmaa),
+      extraTaxAll: extraTaxAll,
+      peakRate: Math.max.apply(null, rows.filter(function (r) { return r.conversion > 0; }).map(function (r) { return r.tax.marginalRate; }).concat([0])),
+      extraIrmaa: run.summary.irmaaTotal - none.summary.irmaaTotal,
+      maxRmd: Math.max.apply(null, rows.map(function (r) { return r.rmd; })),
+      heirTaxToday: run.summary.heirTax / defl,
+      advantageToday: run.summary.afterTaxWealthToday - none.summary.afterTaxWealthToday,
+      aheadAge: neverAhead ? null : aheadAge
+    };
+  }
+
+  function compute() {
+    var a = assumptions();
+    var none = E.project(a, NONE);
+    var runs = PLANS.map(function (p) { return { plan: p, run: E.project(a, p) }; });
+    runs.forEach(function (r) { r.m = metrics(r.run, none, a); });
+    var best = runs.reduce(function (acc, r) { return r.m.advantageToday > acc.m.advantageToday ? r : acc; }, runs[0]);
+    var head = {
+      b12: E.firstYear(a, { type: "bracket", bracketIndex: 1 }),
+      b22: E.firstYear(a, { type: "bracket", bracketIndex: 2 }),
+      b24: E.firstYear(a, { type: "bracket", bracketIndex: 3 }),
+      irmaa: E.firstYear(a, { type: "irmaa" })
+    };
+    return { a: a, none: none, runs: runs, bestId: best.plan.id, head: head };
+  }
+
+  /* ---------- render ---------- */
+  function householdName() {
+    var f = S.names.first, l = S.names.last;
+    if (f && l) return f + " " + l;
+    return f || l || "";
+  }
+
+  function render() {
+    var R = S.res, a = R.a, none = R.none;
+    if (!S.selected || !R.runs.some(function (r) { return r.plan.id === S.selected; })) S.selected = R.bestId;
+    var sel = R.runs.filter(function (r) { return r.plan.id === S.selected; })[0];
+    var best = R.runs.filter(function (r) { return r.plan.id === R.bestId; })[0];
+    var name = householdName();
+    el("title").textContent = name ? name + "'s Roth Checkup" : "Your Roth Checkup";
+    document.title = (name ? name + " · " : "") + "15-Minute Roth Checkup · Yields4U";
+
+    var olderBY = Math.min(a.birthYear1, a.birthYear2);
+    var rmdAge = E.rmdStartAge(olderBY), rmdYear = olderBY + rmdAge, runway = rmdYear - START;
+    var defl0 = function (i) { return Math.pow(1 + a.inflation, i); };
+
+    // Headline
+    var adv = best.m.advantageToday;
+    el("headline").textContent = adv >= 25000
+      ? "Does converting help? On these numbers, yes — about " + k(adv) + " more for your family, in today's dollars. The question is how fast."
+      : adv > 0
+        ? "Does converting help? A little — about " + k(adv) + ". Honest answer: the math is thin here."
+        : "Does converting help? On these numbers, no. Sometimes the honest answer is don't.";
+
+    // 1. Who
+    document.querySelectorAll("#whoChoice .opt").forEach(function (o) { o.classList.toggle("on", o.getAttribute("data-who") === S.who); });
+    el("whoLine").textContent = S.who === "protector"
+      ? "Done right, the same conversions that protect your spouse also hand your kids a tax-free Roth."
+      : "Done right, the same conversions that protect your kids also erase your spouse's widow's penalty.";
+
+    // 2. Threats (do-nothing column)
+    var peakRow = none.rows.reduce(function (acc, r) { return r.rmd > acc.rmd ? r : acc; }, none.rows[0]);
+    var firstRmdRow = none.rows.filter(function (r) { return r.rmd > 0; })[0] || none.rows[0];
+    var w = widow(peakRow, a);
+    var heirNone = none.summary.heirTax / defl0(none.rows.length - 1);
+    var heirSel = sel.m.heirTaxToday;
+    el("threats").innerHTML =
+      tile("The spigot · RMDs", k(firstRmdRow.rmd) + " → " + k(peakRow.rmd),
+        "Forced withdrawals start at " + k(firstRmdRow.rmd) + " (age " + firstRmdRow.olderAge + ") and climb to " + k(peakRow.rmd) + " a year at age " + peakRow.olderAge + ".", false) +
+      tile("The widow's penalty", pct(w.mfj) + " → " + pct(w.single),
+        "Same income at age " + peakRow.olderAge + ", one tax return: the survivor's top bracket jumps from " + pct(w.mfj) + " to " + pct(w.single) + ".", S.who === "protector") +
+      tile("The ten-year fuse", k(heirNone),
+        "Tax your kids would owe emptying the inherited IRA within ten years (at " + pct(a.heirTaxRate) + ", today's dollars). On the " + sel.plan.short + ": " + k(heirSel) + ".", S.who === "steward");
+
+    // 3. Headroom
+    var base = R.head.irmaa.base;
+    var rmdNow = base.rmd;
+    el("floorTiles").innerHTML =
+      tile("Income you can't avoid", k(base.socialSecurity + base.pension + base.rmd + base.dividends),
+        cap((base.socialSecurity ? "Social Security " + k(base.socialSecurity) + ", " : "") + (base.pension ? "pension " + k(base.pension) + ", " : "") + (rmdNow ? "RMD " + k(rmdNow) + ", " : "") + "dividends " + k(base.dividends) + "."), false) +
+      tile("Your bracket today", pct(base.tax.marginalRate), "Taxable income about " + k(base.tax.taxableIncome) + " before any conversion.", false) +
+      tile("Your runway", runway > 0 ? runway + (runway === 1 ? " year" : " years") : "RMDs on",
+        runway > 0 ? "Until RMDs start in " + rmdYear + " (age " + rmdAge + ") and the choosing stops being yours." : "Take the RMD first — it can't be converted — then convert on top of it.", false) +
+      tile("This year's IRMAA-safe room", k(R.head.irmaa.conversion), "About how much you could convert in " + START + " and stay under the first Medicare surcharge line (2-year lookback).", true);
+
+    var rungs = [
+      { name: "Under IRMAA (Medicare)", cls: "irmaa", v: R.head.irmaa.conversion },
+      { name: "Top of the 12% bracket", v: R.head.b12.conversion },
+      { name: "Top of the 22% bracket", v: R.head.b22.conversion },
+      { name: "Top of the 24% bracket", v: R.head.b24.conversion }
+    ];
+    var maxR = Math.max.apply(null, rungs.map(function (r) { return r.v; }).concat([1]));
+    el("ladder").innerHTML = rungs.map(function (r) {
+      return '<div class="rung ' + (r.cls || "") + '"><div class="name">' + r.name + '</div><div class="bar"><i style="width:' + Math.max(0, r.v / maxR * 100).toFixed(1) + '%"></i></div>' +
+        '<div class="amt' + (r.v <= 0 ? " zero" : "") + '">' + (r.v > 0 ? k(r.v) : "Already past") + "</div></div>";
+    }).join("");
+    var today = new Date(), dec31 = new Date(today.getFullYear(), 11, 31);
+    var days = Math.max(0, Math.ceil((dec31 - today) / 86400000));
+    el("deadline").innerHTML = "<b>Conversions must be completed by December 31</b> — there's no April grace period. " +
+      (today.getFullYear() === START ? days + " days left in " + START + ". Room you don't use this year is gone for good." : "Room you don't use in a year is gone for good.");
+
+    // 4. Plans
+    el("plans").innerHTML = R.runs.map(function (r) {
+      var m = r.m;
+      var convText = r.plan.type === "years"
+        ? (m.minConv && m.maxConv ? k(m.minConv) + "–" + k(m.maxConv) : k(m.firstConv))
+        : k(m.firstConv) + " now";
+      var keepCls = m.advantageToday < 0 ? "neg" : "";
+      return '<div class="plan' + (r.plan.id === S.selected ? " on" : "") + '" data-id="' + r.plan.id + '">' +
+        (r.plan.id === R.bestId ? '<span class="badge">Keeps the most</span>' : "") +
+        '<div class="pname">' + r.plan.label + '</div><div class="pblurb">' + r.plan.blurb + "</div>" +
+        "<dl><dt>Convert / year</dt><dd>" + (m.firstConv > 0 || m.maxConv > 0 ? convText : "$0") + "</dd>" +
+        "<dt>Years</dt><dd>" + m.convYears + "</dd>" +
+        "<dt>Extra tax, year 1</dt><dd>" + k(Math.max(0, m.extraTax1)) + "</dd>" +
+        "<dt>Top bracket</dt><dd>" + (m.peakRate ? pct(m.peakRate) : "—") + "</dd>" +
+        "<dt>Extra IRMAA (life)</dt><dd>" + (m.extraIrmaa > 50 ? k(m.extraIrmaa) : "None") + "</dd>" +
+        "<dt>Biggest RMD</dt><dd>" + (m.maxRmd < 1000 ? "≈ $0" : k(m.maxRmd)) + "</dd>" +
+        "<dt>Beats doing nothing</dt><dd>" + (m.aheadAge === null ? "Not by " + END_AGE : m.aheadAge === r.run.rows[0].olderAge ? "From the start" : "Age " + m.aheadAge) + "</dd></dl>" +
+        '<div class="keep">Family keeps, vs. doing nothing<b class="' + keepCls + '">' + signedK(m.advantageToday) + "</b>today's dollars, by age " + END_AGE + "</div></div>";
+    }).join("");
+    document.querySelectorAll("#plans .plan").forEach(function (p) {
+      p.addEventListener("click", function () { S.selected = p.getAttribute("data-id"); render(); });
+    });
+    el("legendPlan").textContent = "the " + sel.plan.short;
+    drawChart(none, sel);
+    var noneMax = Math.max.apply(null, none.rows.map(function (r) { return r.rmd; }));
+    el("planLine").textContent = "On the " + sel.plan.short + ", the biggest RMD drops from " + k(noneMax) + " to " + k(sel.m.maxRmd) +
+      (sel.m.advantageToday > 0 ? ", and the family keeps about " + k(sel.m.advantageToday) + " more." : ".");
+
+    // 5. Gate + break-even
+    var fired = Object.keys(S.gate).filter(function (key) { return S.gate[key]; });
+    var gl = el("gateLine");
+    gl.className = "callout " + (fired.length ? "warn" : "ok");
+    gl.innerHTML = fired.length
+      ? "<b>The gate fired.</b> The answer here is probably smaller — or not this year. That's not failure. That's the strategy working."
+      : "<b>None of these apply?</b> Then the question isn't whether. It's how much and how fast.";
+    var ahead = sel.m.aheadAge;
+    el("breakeven").innerHTML = "<b>The honest break-even.</b> " +
+      (ahead === null
+        ? "On these numbers the " + sel.plan.short + " doesn't pull ahead of doing nothing by age " + END_AGE + ". That's a reason to pick a slower plan — or not to convert."
+        : ahead === sel.run.rows[0].olderAge
+          ? "On these numbers the " + sel.plan.short + " is ahead from the start — counting the tax your kids would otherwise pay at " + pct(a.heirTaxRate) + ". If they'll be in a lower bracket, change that box and watch the answer move."
+          : "On these numbers the " + sel.plan.short + " pulls ahead of doing nothing around age " + ahead + ". If that's late for you, notice who collects it: your spouse, living on it, and your kids, inheriting a Roth instead of a ten-year tax bomb.");
+
+    // 6. Paying the tax
+    var covered = Math.min(1, a.taxableBalance / Math.max(1, sel.m.extraTaxAll));
+    el("taxTiles").innerHTML =
+      tile("Extra tax, this year", k(Math.max(0, sel.m.extraTax1)), "On the " + sel.plan.short + ". About " + k(Math.max(0, sel.m.extraTax1) / 4) + " a quarter in estimated payments.", false) +
+      tile("Extra tax, all conversion years", k(sel.m.extraTaxAll), "Income tax plus IRMAA above doing nothing, future dollars.", false) +
+      tile("Outside money available", k(a.taxableBalance), covered >= 1 ? "Enough to pay the conversion tax from outside the IRA." : "Covers about " + Math.round(covered * 100) + "% of it.", covered < 1);
+    var tl = el("taxLine");
+    tl.className = "callout " + (covered >= 1 ? "ok" : "warn");
+    tl.innerHTML = (covered >= 1
+      ? "<b>Pay it from the brokerage, not from the conversion.</b> Withholding shrinks the one account you're trying to fill."
+      : "<b>The brokerage runs out before the conversions do.</b> The rest of the tax would come out of the IRA — a slower plan may fit better.") +
+      " And the trap almost nobody plans for: a conversion has no withholding, so the IRS expects quarterly estimates (or a safe-harbor payment) — April is too late.";
+
+    // 7. Next step
+    var routeFit = !fired.length && adv >= 25000 && a.iraBalance >= 300000;
+    el("nextLede").textContent = routeFit
+      ? "This checkup shows the shape. The plan shows the exact amounts — on your statements, not round numbers."
+      : "This checkup gave you the honest shape of it. Here's what to keep in mind.";
+    var nl = routeFit
+      ? ["Your year-by-year conversion schedule for the 5, 7 and 10-year plans and the IRMAA-safe plan, on your real tax return.",
+         "How much to convert before December 31 — and which holdings to move on a dip.",
+         "Where the tax comes from, and your quarterly estimate and safe-harbor numbers.",
+         "The single-filer and inheritance math for your spouse and kids."]
+      : ["Re-check this every year — a market drop, a lower-income year or a law change can change the answer.",
+         "Count every dollar of income on your 1040 before you convert: it sets the bracket your conversion lands in.",
+         "If you do convert: RMD first, pay the tax from outside money, finish by December 31."];
+    el("nextList").innerHTML = nl.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+    var rt, rb;
+    if (fired.length) { rt = "Hold — the gate fired"; rb = "Don't pitch the plan today. Send the handbook, set a check-in for when the event passes (move, sale, gift)."; }
+    else if (adv < 25000 || a.iraBalance < 300000) { rt = "Honest no — nurture"; rb = "Best plan keeps only " + k(adv) + ". Say so. Offer the handbook and an annual checkup. Don't quote the $2,500 plan."; }
+    else { rt = "Fit — pitch the $2,500 Roth Plan, book meeting 2 now"; rb = "Hook: the " + best.plan.short + " keeps about " + k(adv) + " more, and " + k(R.head.irmaa.conversion) + " of IRMAA-safe room expires Dec 31. Book meeting 2 before you hang up, send the intake form, tell them what they'll see: their 5/7/10-year schedule. Price only after they've seen this page."; }
+    if (routeFit && days < 45 && R.head.irmaa.conversion > 0) rb += " <b>Time-sensitive:</b> book meeting 2 within the week.";
+    el("routeTitle").textContent = rt;
+    el("routeBody").innerHTML = rb;
+
+    // Full analysis link (same inputs)
+    var p = new URLSearchParams();
+    if (S.names.first) p.set("firstName", S.names.first);
+    if (S.names.last) p.set("lastName", S.names.last);
+    p.set("filingStatus", "MFJ");
+    p.set("iraBalance", Math.round(a.iraBalance)); p.set("rothBalance", Math.round(a.rothBalance)); p.set("taxableBalance", Math.round(a.taxableBalance));
+    p.set("spendingNeed", Math.round(a.spendingNeed)); p.set("pension", Math.round(a.pension)); p.set("socialSecurity", Math.round(a.socialSecurity));
+    p.set("priorYearMagi", Math.round(a.priorYearMagi)); p.set("birthYear1", a.birthYear1); p.set("birthYear2", a.birthYear2);
+    p.set("stateRate", Math.round(a.stateRate * 1000) / 10); p.set("returnRate", Math.round(a.returnRate * 1000) / 10);
+    p.set("heirTaxRate", Math.round(a.heirTaxRate * 1000) / 10); p.set("capitalLossCarryover", Math.round(a.capitalLossCarryover));
+    el("fullLink").href = "roth-conversion-analysis.html?" + p.toString();
+
+    S.recap = recap(R, sel, best, w, runway, rmdYear, days);
+    syncUrl();
+  }
+
+  function tile(label, big, sub, accent) {
+    return '<div class="tile' + (accent ? " accent" : "") + '"><h3' + (accent ? ' style="color:#C9C4B8"' : "") + ">" + label + '</h3><div class="big">' + big + '</div><div class="sub">' + sub + "</div></div>";
+  }
+
+  // Same income on one return: MFJ vs single brackets (2026 tables, indexed).
+  var SINGLE_2026 = { tops: [12400, 50400, 105700, 201775, 256225, 640600], std: 16100, add65: 2050 };
+  var RATES = [0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37];
+  function rateFor(ti, tops) { for (var i = 0; i < tops.length; i++) if (ti < tops[i]) return RATES[i]; return RATES[RATES.length - 1]; }
+  function widow(row, a) {
+    var f = Math.pow(1 + a.inflation, Math.max(0, row.year - START));
+    var gross = row.tax.taxableIncome + row.tax.totalDeduction; // AGI
+    var single = Math.max(0, gross - (SINGLE_2026.std + SINGLE_2026.add65) * f);
+    return { mfj: row.tax.marginalRate, single: Math.max(row.tax.marginalRate, rateFor(single, SINGLE_2026.tops.map(function (t) { return t * f; }))) };
+  }
+
+  function drawChart(none, sel) {
+    var labels = none.rows.map(function (r) { return r.olderAge; });
+    var data = {
+      labels: labels,
+      datasets: [
+        { label: "Do nothing", data: none.rows.map(function (r) { return Math.round(r.rmd); }), backgroundColor: "#8F8F94", borderRadius: 2 },
+        { label: sel.plan.label, data: sel.run.rows.map(function (r) { return Math.round(r.rmd); }), backgroundColor: "#E8A33D", borderRadius: 2 }
+      ]
+    };
+    var opts = {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { title: function (it) { return "Age " + it[0].label; }, label: function (c) { return c.dataset.label + ": " + money(c.parsed.y); } } } },
+      scales: {
+        x: { grid: { display: false }, title: { display: true, text: "Older spouse's age" }, ticks: { autoSkip: true, maxTicksLimit: 14 } },
+        y: { beginAtZero: true, ticks: { callback: function (v) { return k(v); } }, title: { display: true, text: "RMD per year (future dollars)" } }
+      }
+    };
+    if (typeof Chart === "undefined") return;
+    if (S.chart) { S.chart.data = data; S.chart.update(); }
+    else S.chart = new Chart(el("rmdChart"), { type: "bar", data: data, options: opts });
+  }
+
+  function recap(R, sel, best, w, runway, rmdYear, days) {
+    var name = householdName() || "Your";
+    var lines = [];
+    lines.push((householdName() ? householdName() + " — " : "") + "15-Minute Roth Checkup (" + START + ")");
+    lines.push("");
+    lines.push("Who you're converting for: " + (S.who === "protector" ? "your spouse (the Protector)" : "your kids (the Steward)"));
+    lines.push("This year's room: about " + k(R.head.irmaa.conversion) + " stays under the IRMAA line; " + k(R.head.b22.conversion) + " fills the 22% bracket. Finish by December 31.");
+    lines.push("Runway: " + (runway > 0 ? runway + " years until RMDs start in " + rmdYear + "." : "RMDs have started — take the RMD first, then convert on top."));
+    lines.push("Doing nothing: RMDs climb to " + k(Math.max.apply(null, R.none.rows.map(function (r) { return r.rmd; }))) + " a year; a surviving spouse's bracket goes from " + pct(w.mfj) + " to " + pct(w.single) + ".");
+    lines.push("");
+    lines.push("The options (family keeps vs. doing nothing, today's dollars, by " + END_AGE + "):");
+    R.runs.forEach(function (r) { lines.push("- " + r.plan.label + ": " + signedK(r.m.advantageToday) + (r.plan.id === R.bestId ? "  (keeps the most)" : "")); });
+    lines.push("");
+    lines.push("Next step: your year-by-year plan on your real numbers — the 5, 7 and 10-year schedules, the IRMAA-safe option, and where the tax comes from.");
+    lines.push("Illustration only, based on the round numbers we used today — not a projection or a promise.");
+    return lines.join("\n");
+  }
+
+  /* ---------- wiring ---------- */
+  var timer = null;
+  function schedule() { clearTimeout(timer); timer = setTimeout(run, 200); }
+  function run() {
+    var a = assumptions();
+    if (!(a.iraBalance >= 0) || a.birthYear1 < 1920 || a.birthYear2 < 1920) return;
+    S.res = compute();
+    render();
+  }
+  function toast(t) { var x = el("toast"); x.textContent = t; x.classList.add("show"); setTimeout(function () { x.classList.remove("show"); }, 1600); }
+
+  document.querySelectorAll("#whoChoice .opt").forEach(function (o) {
+    o.addEventListener("click", function () { S.who = o.getAttribute("data-who"); S.touched = true; render(); });
+  });
+  document.querySelectorAll("#gate input").forEach(function (c) {
+    c.addEventListener("change", function () { S.gate[c.getAttribute("data-gate")] = c.checked; render(); });
+  });
+  function setRep(on) { document.body.classList.toggle("rep-on", on); el("repToggle").textContent = "Rep notes: " + (on ? "on" : "off"); }
+  el("repToggle").addEventListener("click", function () { setRep(!document.body.classList.contains("rep-on")); });
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "r" || e.key === "R") && !/input|textarea/i.test((e.target.tagName || ""))) setRep(!document.body.classList.contains("rep-on"));
+  });
+  el("copyRecap").addEventListener("click", function () {
+    var t = S.recap || "";
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { toast("Recap copied"); }, function () { toast("Copy failed"); });
+  });
+
+  prefill();
+  buildInputs();
+  if (new URLSearchParams(location.search).get("rep") === "1") setRep(true);
+  run();
+  window.__checkup = S;
+})();
+</script>
+</body>
+</html>
